@@ -1,0 +1,13 @@
+{
+  "name": "archplumb",
+  "version": "1.0.0",
+  "description": "Draw architecture, database, dependency and request-flow diagrams from your TypeScript and SQL backend code, and catch drift from what you documented. Static analysis with its own SVG renderer.",
+  "author": {
+    "name": "Jawadul Hadi",
+    "url": "https://github.com/JawadulHadi"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/JawadulHadi/archplumb",
+  "homepage": "https://github.com/JawadulHadi/archplumb#readme",
+  "keywords": ["diagrams", "architecture", "drift", "nestjs", "express", "typeorm", "prisma", "mongoose", "sql", "er"]
+}

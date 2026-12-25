@@ -1,0 +1,20 @@
+model Invoice {
+  id     Int      @id @default(autoincrement())
+  number String   @unique
+  lines  Line[]
+  tags   Tag[]
+  @@map("invoices")
+}
+
+model Line {
+  id        Int     @id
+  invoiceId Int     @map("invoice_id")
+  note      String?
+  invoice   Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  @@index([invoiceId])
+}
+
+model Tag {
+  id       Int       @id
+  invoices Invoice[]
+}

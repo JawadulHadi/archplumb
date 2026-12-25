@@ -1,0 +1,27 @@
+%% archplumb model=c202d8baf3a7 - do not edit
+flowchart LR
+  src_core_config_ts_980d3b["config.ts"]
+  src_core_errors_ts_210b20["errors.ts"]
+  src_core_fs_ts_0e93fa["fs.ts"]
+  src_core_index_ts_dc2669["index.ts"]
+  src_core_registry_ts_05dd33["registry.ts"]
+  src_core_snapshot_ts_eb5500["snapshot.ts"]
+  src_core_types_ts_80ebcd["types.ts"]
+  src_core_typescript_loader_ts_ec7754["typescript-loader.ts"]
+  src_core_util_ts_16e046["util.ts"]
+  src_core_config_ts_980d3b --> src_core_errors_ts_210b20
+  src_core_config_ts_980d3b --> src_core_fs_ts_0e93fa
+  src_core_fs_ts_0e93fa --> src_core_errors_ts_210b20
+  src_core_fs_ts_0e93fa --> src_core_util_ts_16e046
+  src_core_index_ts_dc2669 --> src_core_config_ts_980d3b
+  src_core_index_ts_dc2669 --> src_core_errors_ts_210b20
+  src_core_index_ts_dc2669 --> src_core_fs_ts_0e93fa
+  src_core_index_ts_dc2669 --> src_core_registry_ts_05dd33
+  src_core_index_ts_dc2669 --> src_core_snapshot_ts_eb5500
+  src_core_index_ts_dc2669 --> src_core_types_ts_80ebcd
+  src_core_index_ts_dc2669 --> src_core_util_ts_16e046
+  src_core_registry_ts_05dd33 --> src_core_config_ts_980d3b
+  src_core_registry_ts_05dd33 --> src_core_types_ts_80ebcd
+  src_core_snapshot_ts_eb5500 --> src_core_types_ts_80ebcd
+  src_core_snapshot_ts_eb5500 --> src_core_util_ts_16e046
+  src_core_typescript_loader_ts_ec7754 --> src_core_errors_ts_210b20

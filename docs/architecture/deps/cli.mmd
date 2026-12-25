@@ -1,0 +1,10 @@
+%% archplumb model=c202d8baf3a7 - do not edit
+flowchart LR
+  src_cli_bin_ts_98728d["bin.ts"]
+  src_cli_index_ts_2304ff["index.ts"]
+  src_cli_main_ts_c74915["main.ts"]
+  src_cli_pipeline_ts_48db51["pipeline.ts"]
+  src_cli_bin_ts_98728d --> src_cli_main_ts_c74915
+  src_cli_index_ts_2304ff --> src_cli_main_ts_c74915
+  src_cli_index_ts_2304ff --> src_cli_pipeline_ts_48db51
+  src_cli_main_ts_c74915 --> src_cli_pipeline_ts_48db51

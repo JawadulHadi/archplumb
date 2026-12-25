@@ -1,0 +1,231 @@
+=== architecture.d2
+# archplumb model=98a420894ad3 - do not edit
+direction: right
+tier_entry: "Entry points"
+tier_application: "Application"
+tier_foundation: "Foundation"
+tier_data: "Data stores"
+tier_external: "External and async"
+tier_external.async_Queue_emails_0355bb: "Queue emails" { shape: queue }
+client: "API clients" { shape: person }
+tier_external.ext_http: "External HTTP services"
+tier_entry.mod_billing: "billing"
+tier_entry.mod_orders: "orders"
+tier_foundation.mod_shared: "shared"
+tier_application.mod_users: "users"
+tier_data.store_document: "Document database" { shape: cylinder }
+tier_data.store_relational: "Relational database" { shape: cylinder }
+client -> tier_entry.mod_billing: "2 endpoints"
+client -> tier_entry.mod_orders: "3 endpoints"
+tier_entry.mod_orders -> tier_external.async_Queue_emails_0355bb
+tier_entry.mod_orders -> tier_external.ext_http
+tier_entry.mod_orders -> tier_foundation.mod_shared
+tier_entry.mod_orders -> tier_application.mod_users: { style: { stroke: "#b42318" } }
+tier_entry.mod_orders -> tier_data.store_relational
+tier_application.mod_users -> tier_entry.mod_orders: { style: { stroke: "#b42318" } }
+tier_application.mod_users -> tier_foundation.mod_shared
+tier_application.mod_users -> tier_data.store_document
+
+=== deps/billing.d2
+# archplumb model=98a420894ad3 - do not edit
+direction: right
+src_billing_invoices_ts_ef3dc7: "invoices.ts"
+src_billing_routes_ts_783838: "routes.ts"
+src_billing_routes_ts_783838 -> src_billing_invoices_ts_ef3dc7
+
+=== deps/orders.d2
+# archplumb model=98a420894ad3 - do not edit
+direction: right
+src_orders_order_entity_ts_90c2d6: "order.entity.ts"
+src_orders_orders_controller_ts_0b1cda: "orders.controller.ts"
+src_orders_orders_module_ts_0d98c0: "orders.module.ts"
+src_orders_orders_service_ts_f5174d: "orders.service.ts"
+src_orders_orders_controller_ts_0b1cda -> src_orders_orders_service_ts_f5174d
+src_orders_orders_module_ts_0d98c0 -> src_orders_order_entity_ts_90c2d6
+src_orders_orders_module_ts_0d98c0 -> src_orders_orders_controller_ts_0b1cda
+src_orders_orders_module_ts_0d98c0 -> src_orders_orders_service_ts_f5174d
+src_orders_orders_service_ts_f5174d -> src_orders_order_entity_ts_90c2d6
+
+=== deps/root_44c4ce.d2
+# archplumb model=98a420894ad3 - do not edit
+direction: right
+src_app_module_ts_089f4f: "s"
+src_main_ts_4fab5b: "s"
+src_main_ts_4fab5b -> src_app_module_ts_089f4f
+
+=== deps/shared.d2
+# archplumb model=98a420894ad3 - do not edit
+direction: right
+src_shared_auth_guard_ts_6af9b7: "auth.guard.ts"
+src_shared_base_entity_ts_a020b6: "base.entity.ts"
+src_shared_logger_middleware_ts_927fca: "logger.middleware.ts"
+
+=== deps/users.d2
+# archplumb model=98a420894ad3 - do not edit
+direction: right
+src_users_profile_schema_ts_8e849c: "profile.schema.ts"
+src_users_user_entity_ts_482e73: "user.entity.ts"
+src_users_users_module_ts_e4cf82: "users.module.ts"
+src_users_users_service_ts_1e8635: "users.service.ts"
+src_users_users_module_ts_e4cf82 -> src_users_users_service_ts_1e8635
+src_users_users_service_ts_1e8635 -> src_users_profile_schema_ts_8e849c
+
+=== er-mongoose.d2
+# archplumb model=98a420894ad3 - do not edit
+direction: right
+Address: {
+  shape: sql_table
+  "_id": "ObjectId" {constraint: primary_key}
+  "city": "String"
+  "zip": "String"
+}
+Profile: {
+  shape: sql_table
+  "_id": "ObjectId" {constraint: primary_key}
+  "userId": "string" {constraint: unique}
+  "avatar": "ObjectId" {constraint: foreign_key}
+  "addresses": "AddressSchema[]"
+}
+Profile -> Address: "embedded"
+Profile -> Avatar: "reference"
+
+=== er-prisma.d2
+# archplumb model=98a420894ad3 - do not edit
+direction: right
+Line: {
+  shape: sql_table
+  "id": "Int" {constraint: primary_key}
+  "invoice_id": "Int" {constraint: foreign_key}
+  "note": "String"
+}
+Tag: {
+  shape: sql_table
+  "id": "Int" {constraint: primary_key}
+}
+invoices: {
+  shape: sql_table
+  "id": "Int" {constraint: primary_key}
+  "number": "String" {constraint: unique}
+}
+Line -> invoices: "many-to-one"
+invoices -> Tag: "many-to-many"
+
+=== er-sql.d2
+# archplumb model=98a420894ad3 - do not edit
+direction: right
+orders: {
+  shape: sql_table
+  "id": "uuid" {constraint: primary_key}
+  "status": "text"
+  "user_id": "uuid" {constraint: foreign_key}
+  "created_at": "timestamp"
+  "total": "numeric(10, 2)"
+}
+users: {
+  shape: sql_table
+  "id": "uuid" {constraint: primary_key}
+  "email": "varchar(255)" {constraint: unique}
+  "created_at": "timestamp"
+}
+orders -> users: "many-to-one"
+
+=== er-typeorm.d2
+# archplumb model=98a420894ad3 - do not edit
+direction: right
+orders: {
+  shape: sql_table
+  "id": "uuid" {constraint: primary_key}
+  "created_at": "timestamp"
+  "status": "string"
+  "total": "decimal"
+  "user_id": "uuid" {constraint: foreign_key}
+}
+users: {
+  shape: sql_table
+  "id": "uuid" {constraint: primary_key}
+  "created_at": "timestamp"
+  "email": "string" {constraint: unique}
+}
+orders -> users: "many-to-one"
+users -> users: "many-to-many"
+
+=== flows/delete_api_orders_id_3327c1.mmd
+%% archplumb model=98a420894ad3 - do not edit
+sequenceDiagram
+  actor Client
+  participant p_OrdersController as OrdersController
+  participant p_OrdersService as OrdersService
+  participant p_DB_Order_93c657 as DB Order
+  Client->>p_OrdersController: DELETE /api/orders/:id
+  Note over p_OrdersController: Middleware: LoggerMiddleware
+  Note over p_OrdersController: Pipes: ValidationPipe
+  p_OrdersController->>p_OrdersService: remove
+  p_OrdersService->>p_DB_Order_93c657: delete
+  p_OrdersController-->>Client: response
+
+=== flows/get_api_orders_id_bbc23d.mmd
+%% archplumb model=98a420894ad3 - do not edit
+sequenceDiagram
+  actor Client
+  participant p_OrdersController as OrdersController
+  participant p_OrdersService as OrdersService
+  participant p_DB_Order_93c657 as DB Order
+  Client->>p_OrdersController: GET /api/orders/:id
+  Note over p_OrdersController: Middleware: LoggerMiddleware
+  Note over p_OrdersController: Pipes: ValidationPipe, ParseUUIDPipe
+  p_OrdersController->>p_OrdersService: find
+  p_OrdersService->>p_DB_Order_93c657: findOneBy
+  p_OrdersController-->>Client: response
+
+=== flows/get_billing_invoices_d1d0ee.mmd
+%% archplumb model=98a420894ad3 - do not edit
+sequenceDiagram
+  actor Client
+  participant p_Handler as Handler
+  participant p_invoices as invoices
+  Client->>p_Handler: GET /billing/invoices
+  p_Handler->>p_invoices: list
+  p_Handler-->>Client: response
+
+=== flows/post_api_orders_4340d0.mmd
+%% archplumb model=98a420894ad3 - do not edit
+sequenceDiagram
+  actor Client
+  participant p_OrdersController as OrdersController
+  participant p_OrdersService as OrdersService
+  participant p_UsersService as UsersService
+  participant p_DB_Profile_cf2a3e as DB Profile
+  participant p_DB_Order_93c657 as DB Order
+  participant p_External_HTTP_f320d4 as External HTTP
+  participant p_Queue_emails_0355bb as Queue emails
+  Client->>p_OrdersController: POST /api/orders
+  Note over p_OrdersController: Middleware: LoggerMiddleware
+  Note over p_OrdersController: Guards: AuthGuard
+  Note over p_OrdersController: Pipes: ValidationPipe
+  p_OrdersController->>p_OrdersService: create
+  p_OrdersService->>p_UsersService: assertActive
+  p_UsersService->>p_DB_Profile_cf2a3e: findById
+  p_OrdersService->>p_DB_Order_93c657: save
+  p_OrdersService->>p_External_HTTP_f320d4: post
+  p_OrdersService-)p_Queue_emails_0355bb: add
+  p_OrdersController-->>Client: response
+
+=== flows/post_billing_invoices_92ba35.mmd
+%% archplumb model=98a420894ad3 - do not edit
+sequenceDiagram
+  actor Client
+  participant p_Handler as Handler
+  Client->>p_Handler: POST /billing/invoices
+  Note over p_Handler: Middleware: requireAuth
+  p_Handler-->>Client: response
+
+=== nest-modules.d2
+# archplumb model=98a420894ad3 - do not edit
+direction: right
+AppModule: "AppModule"
+OrdersModule: "OrdersModule"
+UsersModule: "UsersModule"
+AppModule -> OrdersModule
+AppModule -> UsersModule
+OrdersModule -> UsersModule
+UsersModule -> OrdersModule

@@ -1,0 +1,227 @@
+=== architecture.dot
+// archplumb model=98a420894ad3 - do not edit
+digraph archplumb {
+  rankdir=LR;
+  node [shape=box];
+  "client" [label="API clients", shape=oval];
+  subgraph "cluster_tier_entry" {
+    label="Entry points";
+    "mod_billing" [label="billing"];
+    "mod_orders" [label="orders"];
+  }
+  subgraph "cluster_tier_application" {
+    label="Application";
+    "mod_users" [label="users"];
+  }
+  subgraph "cluster_tier_foundation" {
+    label="Foundation";
+    "mod_shared" [label="shared"];
+  }
+  subgraph "cluster_tier_data" {
+    label="Data stores";
+    "store_document" [label="Document database", shape=cylinder];
+    "store_relational" [label="Relational database", shape=cylinder];
+  }
+  subgraph "cluster_tier_external" {
+    label="External and async";
+    "async_Queue_emails_0355bb" [label="Queue emails", shape=box3d];
+    "ext_http" [label="External HTTP services", shape=box];
+  }
+  "client" -> "mod_billing" [label="2 endpoints"];
+  "client" -> "mod_orders" [label="3 endpoints"];
+  "mod_orders" -> "async_Queue_emails_0355bb";
+  "mod_orders" -> "ext_http";
+  "mod_orders" -> "mod_shared";
+  "mod_orders" -> "mod_users" [color="#b42318"];
+  "mod_orders" -> "store_relational";
+  "mod_users" -> "mod_orders" [color="#b42318"];
+  "mod_users" -> "mod_shared";
+  "mod_users" -> "store_document";
+}
+
+=== deps/billing.dot
+// archplumb model=98a420894ad3 - do not edit
+digraph archplumb {
+  rankdir=LR;
+  node [shape=box];
+  "src_billing_invoices_ts_ef3dc7" [label="invoices.ts"];
+  "src_billing_routes_ts_783838" [label="routes.ts"];
+  "src_billing_routes_ts_783838" -> "src_billing_invoices_ts_ef3dc7";
+}
+
+=== deps/orders.dot
+// archplumb model=98a420894ad3 - do not edit
+digraph archplumb {
+  rankdir=LR;
+  node [shape=box];
+  "src_orders_order_entity_ts_90c2d6" [label="order.entity.ts"];
+  "src_orders_orders_controller_ts_0b1cda" [label="orders.controller.ts"];
+  "src_orders_orders_module_ts_0d98c0" [label="orders.module.ts"];
+  "src_orders_orders_service_ts_f5174d" [label="orders.service.ts"];
+  "src_orders_orders_controller_ts_0b1cda" -> "src_orders_orders_service_ts_f5174d";
+  "src_orders_orders_module_ts_0d98c0" -> "src_orders_order_entity_ts_90c2d6";
+  "src_orders_orders_module_ts_0d98c0" -> "src_orders_orders_controller_ts_0b1cda";
+  "src_orders_orders_module_ts_0d98c0" -> "src_orders_orders_service_ts_f5174d";
+  "src_orders_orders_service_ts_f5174d" -> "src_orders_order_entity_ts_90c2d6";
+}
+
+=== deps/root_44c4ce.dot
+// archplumb model=98a420894ad3 - do not edit
+digraph archplumb {
+  rankdir=LR;
+  node [shape=box];
+  "src_app_module_ts_089f4f" [label="s"];
+  "src_main_ts_4fab5b" [label="s"];
+  "src_main_ts_4fab5b" -> "src_app_module_ts_089f4f";
+}
+
+=== deps/shared.dot
+// archplumb model=98a420894ad3 - do not edit
+digraph archplumb {
+  rankdir=LR;
+  node [shape=box];
+  "src_shared_auth_guard_ts_6af9b7" [label="auth.guard.ts"];
+  "src_shared_base_entity_ts_a020b6" [label="base.entity.ts"];
+  "src_shared_logger_middleware_ts_927fca" [label="logger.middleware.ts"];
+}
+
+=== deps/users.dot
+// archplumb model=98a420894ad3 - do not edit
+digraph archplumb {
+  rankdir=LR;
+  node [shape=box];
+  "src_users_profile_schema_ts_8e849c" [label="profile.schema.ts"];
+  "src_users_user_entity_ts_482e73" [label="user.entity.ts"];
+  "src_users_users_module_ts_e4cf82" [label="users.module.ts"];
+  "src_users_users_service_ts_1e8635" [label="users.service.ts"];
+  "src_users_users_module_ts_e4cf82" -> "src_users_users_service_ts_1e8635";
+  "src_users_users_service_ts_1e8635" -> "src_users_profile_schema_ts_8e849c";
+}
+
+=== er-mongoose.dot
+// archplumb model=98a420894ad3 - do not edit
+digraph er {
+  rankdir=LR;
+  node [shape=record];
+  "Address" [label="{Address|_id: ObjectId PK\lcity: String\lzip: String\l}"];
+  "Profile" [label="{Profile|_id: ObjectId PK\luserId: string\lavatar: ObjectId FK\laddresses: AddressSchema[]\l}"];
+  "Profile" -> "Address" [label="embedded"];
+  "Profile" -> "Avatar" [label="reference"];
+}
+
+=== er-prisma.dot
+// archplumb model=98a420894ad3 - do not edit
+digraph er {
+  rankdir=LR;
+  node [shape=record];
+  "Line" [label="{Line|id: Int PK\linvoice_id: Int FK\lnote: String\l}"];
+  "Tag" [label="{Tag|id: Int PK\l}"];
+  "invoices" [label="{invoices|id: Int PK\lnumber: String\l}"];
+  "Line" -> "invoices" [label="many-to-one"];
+  "invoices" -> "Tag" [label="many-to-many"];
+}
+
+=== er-sql.dot
+// archplumb model=98a420894ad3 - do not edit
+digraph er {
+  rankdir=LR;
+  node [shape=record];
+  "orders" [label="{orders|id: uuid PK\lstatus: text\luser_id: uuid FK\lcreated_at: timestamp\ltotal: numeric(10, 2)\l}"];
+  "users" [label="{users|id: uuid PK\lemail: varchar(255)\lcreated_at: timestamp\l}"];
+  "orders" -> "users" [label="many-to-one"];
+}
+
+=== er-typeorm.dot
+// archplumb model=98a420894ad3 - do not edit
+digraph er {
+  rankdir=LR;
+  node [shape=record];
+  "orders" [label="{orders|id: uuid PK\lcreated_at: timestamp\lstatus: string\ltotal: decimal\luser_id: uuid FK\l}"];
+  "users" [label="{users|id: uuid PK\lcreated_at: timestamp\lemail: string\l}"];
+  "orders" -> "users" [label="many-to-one"];
+  "users" -> "users" [label="many-to-many"];
+}
+
+=== flows/delete_api_orders_id_3327c1.mmd
+%% archplumb model=98a420894ad3 - do not edit
+sequenceDiagram
+  actor Client
+  participant p_OrdersController as OrdersController
+  participant p_OrdersService as OrdersService
+  participant p_DB_Order_93c657 as DB Order
+  Client->>p_OrdersController: DELETE /api/orders/:id
+  Note over p_OrdersController: Middleware: LoggerMiddleware
+  Note over p_OrdersController: Pipes: ValidationPipe
+  p_OrdersController->>p_OrdersService: remove
+  p_OrdersService->>p_DB_Order_93c657: delete
+  p_OrdersController-->>Client: response
+
+=== flows/get_api_orders_id_bbc23d.mmd
+%% archplumb model=98a420894ad3 - do not edit
+sequenceDiagram
+  actor Client
+  participant p_OrdersController as OrdersController
+  participant p_OrdersService as OrdersService
+  participant p_DB_Order_93c657 as DB Order
+  Client->>p_OrdersController: GET /api/orders/:id
+  Note over p_OrdersController: Middleware: LoggerMiddleware
+  Note over p_OrdersController: Pipes: ValidationPipe, ParseUUIDPipe
+  p_OrdersController->>p_OrdersService: find
+  p_OrdersService->>p_DB_Order_93c657: findOneBy
+  p_OrdersController-->>Client: response
+
+=== flows/get_billing_invoices_d1d0ee.mmd
+%% archplumb model=98a420894ad3 - do not edit
+sequenceDiagram
+  actor Client
+  participant p_Handler as Handler
+  participant p_invoices as invoices
+  Client->>p_Handler: GET /billing/invoices
+  p_Handler->>p_invoices: list
+  p_Handler-->>Client: response
+
+=== flows/post_api_orders_4340d0.mmd
+%% archplumb model=98a420894ad3 - do not edit
+sequenceDiagram
+  actor Client
+  participant p_OrdersController as OrdersController
+  participant p_OrdersService as OrdersService
+  participant p_UsersService as UsersService
+  participant p_DB_Profile_cf2a3e as DB Profile
+  participant p_DB_Order_93c657 as DB Order
+  participant p_External_HTTP_f320d4 as External HTTP
+  participant p_Queue_emails_0355bb as Queue emails
+  Client->>p_OrdersController: POST /api/orders
+  Note over p_OrdersController: Middleware: LoggerMiddleware
+  Note over p_OrdersController: Guards: AuthGuard
+  Note over p_OrdersController: Pipes: ValidationPipe
+  p_OrdersController->>p_OrdersService: create
+  p_OrdersService->>p_UsersService: assertActive
+  p_UsersService->>p_DB_Profile_cf2a3e: findById
+  p_OrdersService->>p_DB_Order_93c657: save
+  p_OrdersService->>p_External_HTTP_f320d4: post
+  p_OrdersService-)p_Queue_emails_0355bb: add
+  p_OrdersController-->>Client: response
+
+=== flows/post_billing_invoices_92ba35.mmd
+%% archplumb model=98a420894ad3 - do not edit
+sequenceDiagram
+  actor Client
+  participant p_Handler as Handler
+  Client->>p_Handler: POST /billing/invoices
+  Note over p_Handler: Middleware: requireAuth
+  p_Handler-->>Client: response
+
+=== nest-modules.dot
+// archplumb model=98a420894ad3 - do not edit
+digraph archplumb {
+  rankdir=LR;
+  node [shape=box];
+  "AppModule" [label="AppModule"];
+  "OrdersModule" [label="OrdersModule"];
+  "UsersModule" [label="UsersModule"];
+  "AppModule" -> "OrdersModule";
+  "AppModule" -> "UsersModule";
+  "OrdersModule" -> "UsersModule";
+  "UsersModule" -> "OrdersModule";
+}

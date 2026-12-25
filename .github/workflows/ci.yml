@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run coverage
+      - run: npm run build
+      - name: Committed plugin build is up to date
+        run: git diff --exit-code -- plugin/lib && test -z "$(git status --porcelain -- plugin/lib)"
+        shell: bash
+      - name: Architecture drift gate
+        run: node plugin/lib/cli/bin.js drift
+
+  plugin-surface:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: A copy of the plugin runs on Node 20 with only the pinned dependency
+        run: |
+          set -e
+          cp -r plugin "$RUNNER_TEMP/plugin"
+          export ARCHPLUMB_HOME="$RUNNER_TEMP/home"
+          npm install --prefix "$ARCHPLUMB_HOME/deps" typescript@5.9.3 --ignore-scripts
+          node "$RUNNER_TEMP/plugin/lib/cli/bin.js" drift
+      - name: Manifests are valid JSON
+        run: node -e "for (const f of ['plugin/.claude-plugin/plugin.json','.claude-plugin/marketplace.json']) JSON.parse(require('fs').readFileSync(f))"
+      - name: Every skill has name and description frontmatter
+        run: |
+          set -e
+          for f in plugin/skills/*/SKILL.md; do
+            grep -q '^name:' "$f"
+            grep -q '^description:' "$f"
+          done

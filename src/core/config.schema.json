@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "archplumb configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "sourceRoots": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "ignore": { "type": "array", "items": { "type": "string" } },
+    "sql": { "type": "array", "items": { "type": "string" } },
+    "moduleDepth": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "outDir": { "type": "string", "minLength": 1 },
+    "reportDir": { "type": "string", "minLength": 1 },
+    "drift": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "threshold": { "type": "integer", "minimum": 0 },
+        "baseline": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

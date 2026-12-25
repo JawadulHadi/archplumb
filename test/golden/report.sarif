@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "results": [
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/users/user.entity.ts"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "added table typeorm:users: table added"
+          },
+          "ruleId": "drift"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/orders/orders.controller.ts"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "DELETE /api/orders/:id has no guard"
+          },
+          "ruleId": "unguarded-endpoint"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "Cycle: OrdersModule, UsersModule"
+          },
+          "ruleId": "dependency-cycle"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "Cycle: orders, users"
+          },
+          "ruleId": "dependency-cycle"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "prisma Line: no matching table in the SQL files"
+          },
+          "ruleId": "schema-mismatch"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "prisma Tag: no matching table in the SQL files"
+          },
+          "ruleId": "schema-mismatch"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "prisma invoices: no matching table in the SQL files"
+          },
+          "ruleId": "schema-mismatch"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "archplumb",
+          "rules": [
+            {
+              "id": "drift",
+              "shortDescription": {
+                "text": "Code differs from the documented architecture"
+              }
+            },
+            {
+              "id": "unguarded-endpoint",
+              "shortDescription": {
+                "text": "Mutating endpoint with no guard found"
+              }
+            },
+            {
+              "id": "dependency-cycle",
+              "shortDescription": {
+                "text": "Modules depend on each other"
+              }
+            },
+            {
+              "id": "schema-mismatch",
+              "shortDescription": {
+                "text": "ORM model and SQL disagree"
+              }
+            }
+          ],
+          "version": "0.0.0-test"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

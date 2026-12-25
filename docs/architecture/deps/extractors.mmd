@@ -1,0 +1,36 @@
+%% archplumb model=c202d8baf3a7 - do not edit
+flowchart LR
+  src_extractors_db_keys_ts_9f7000["db/keys.ts"]
+  src_extractors_db_mongoose_ts_0bc03f["db/mongoose.ts"]
+  src_extractors_db_prisma_ts_e30924["db/prisma.ts"]
+  src_extractors_db_sql_ts_7c20fb["db/sql.ts"]
+  src_extractors_db_typeorm_ts_d9bc3a["db/typeorm.ts"]
+  src_extractors_index_ts_3eeb81["index.ts"]
+  src_extractors_languages_ast_ts_346290["languages/ast.ts"]
+  src_extractors_languages_classes_ts_e38fac["languages/classes.ts"]
+  src_extractors_languages_express_ts_2e128a["languages/express.ts"]
+  src_extractors_languages_flow_ts_943818["languages/flow.ts"]
+  src_extractors_languages_nest_ts_200fd3["languages/nest.ts"]
+  src_extractors_languages_typescript_ts_4af7e3["languages/typescript.ts"]
+  src_extractors_db_mongoose_ts_0bc03f --> src_extractors_languages_ast_ts_346290
+  src_extractors_db_prisma_ts_e30924 --> src_extractors_db_keys_ts_9f7000
+  src_extractors_db_sql_ts_7c20fb --> src_extractors_db_keys_ts_9f7000
+  src_extractors_db_typeorm_ts_d9bc3a --> src_extractors_languages_ast_ts_346290
+  src_extractors_db_typeorm_ts_d9bc3a --> src_extractors_languages_classes_ts_e38fac
+  src_extractors_index_ts_3eeb81 --> src_extractors_db_mongoose_ts_0bc03f
+  src_extractors_index_ts_3eeb81 --> src_extractors_db_prisma_ts_e30924
+  src_extractors_index_ts_3eeb81 --> src_extractors_db_sql_ts_7c20fb
+  src_extractors_index_ts_3eeb81 --> src_extractors_db_typeorm_ts_d9bc3a
+  src_extractors_index_ts_3eeb81 --> src_extractors_languages_ast_ts_346290
+  src_extractors_index_ts_3eeb81 --> src_extractors_languages_classes_ts_e38fac
+  src_extractors_index_ts_3eeb81 --> src_extractors_languages_express_ts_2e128a
+  src_extractors_index_ts_3eeb81 --> src_extractors_languages_nest_ts_200fd3
+  src_extractors_index_ts_3eeb81 --> src_extractors_languages_typescript_ts_4af7e3
+  src_extractors_languages_classes_ts_e38fac --> src_extractors_languages_ast_ts_346290
+  src_extractors_languages_express_ts_2e128a --> src_extractors_languages_ast_ts_346290
+  src_extractors_languages_flow_ts_943818 --> src_extractors_languages_ast_ts_346290
+  src_extractors_languages_flow_ts_943818 --> src_extractors_languages_classes_ts_e38fac
+  src_extractors_languages_nest_ts_200fd3 --> src_extractors_languages_ast_ts_346290
+  src_extractors_languages_nest_ts_200fd3 --> src_extractors_languages_classes_ts_e38fac
+  src_extractors_languages_nest_ts_200fd3 --> src_extractors_languages_flow_ts_943818
+  src_extractors_languages_typescript_ts_4af7e3 --> src_extractors_languages_ast_ts_346290

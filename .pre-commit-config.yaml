@@ -1,0 +1,14 @@
+repos:
+  - repo: local
+    hooks:
+      - id: lint
+        name: typecheck and lint
+        entry: bash -c "npm run typecheck && npm run lint"
+        language: system
+        pass_filenames: false
+      - id: plugin-build
+        name: plugin/lib is rebuilt
+        entry: bash -c "npm run build && git diff --exit-code -- plugin/lib"
+        language: system
+        files: ^(src/|package|scripts/build)
+        pass_filenames: false

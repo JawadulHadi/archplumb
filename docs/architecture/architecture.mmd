@@ -1,0 +1,30 @@
+%% archplumb model=c202d8baf3a7 - do not edit
+flowchart LR
+  subgraph tier_entry["Entry points"]
+    mod_cli["cli"]
+  end
+  subgraph tier_application["Application"]
+    mod_analyzers["analyzers"]
+    mod_diagrammers["diagrammers"]
+    mod_extractors["extractors"]
+    mod_integrations["integrations"]
+    mod_reporters["reporters"]
+  end
+  subgraph tier_foundation["Foundation"]
+    mod_core["core"]
+  end
+  mod_analyzers --> mod_core
+  mod_cli --> mod_analyzers
+  mod_cli --> mod_core
+  mod_cli --> mod_diagrammers
+  mod_cli --> mod_extractors
+  mod_cli --> mod_integrations
+  mod_cli --> mod_reporters
+  mod_diagrammers --> mod_core
+  mod_extractors --> mod_core
+  mod_integrations --> mod_core
+  mod_integrations --> mod_diagrammers
+  mod_reporters --> mod_core
+  mod_reporters --> mod_diagrammers
+  classDef boxNode fill:#ffffff,stroke:#1c2b33,color:#1c2b33
+  class mod_analyzers,mod_cli,mod_core,mod_diagrammers,mod_extractors,mod_integrations,mod_reporters boxNode

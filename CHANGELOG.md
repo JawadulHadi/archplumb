@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to this project are documented here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [1.0.0] - 2026-12-26
+
+First release of archplumb.
+
+### Added
+- CLI and library: `extract`, `drift`, `draw`, `map`, `compare`, `report`, `all`.
+- Extractors for TypeScript/JavaScript, NestJS, Express, TypeORM, Prisma, Mongoose and SQL
+  (PostgreSQL, MySQL, SQLite, Oracle, SQL Server).
+- Layered architecture, module, ER/collection and sequence diagrams with no size limits, drawn as
+  self-contained SVG, plus Mermaid, D2 and DOT text.
+- Drift detection with a threshold, an accepted-drift baseline and stale-diagram checks.
+- Markdown, HTML, JSON and SARIF reports.
+- Claude Code plugin with skills and slash commands.

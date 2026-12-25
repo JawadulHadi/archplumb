@@ -1,0 +1,961 @@
+{
+  "dependencies": [
+    {
+      "from": "(root)",
+      "kind": "import",
+      "to": "orders"
+    },
+    {
+      "from": "(root)",
+      "kind": "import",
+      "to": "shared"
+    },
+    {
+      "from": "(root)",
+      "kind": "import",
+      "to": "users"
+    },
+    {
+      "from": "orders",
+      "kind": "import",
+      "to": "shared"
+    },
+    {
+      "from": "orders",
+      "kind": "import",
+      "to": "users"
+    },
+    {
+      "from": "users",
+      "kind": "import",
+      "to": "orders"
+    },
+    {
+      "from": "users",
+      "kind": "import",
+      "to": "shared"
+    }
+  ],
+  "endpoints": [
+    {
+      "controller": "OrdersController",
+      "file": "src/orders/orders.controller.ts",
+      "framework": "nestjs",
+      "guards": [
+        "AuthGuard"
+      ],
+      "handler": "create",
+      "id": "POST /api/orders",
+      "interceptors": [],
+      "method": "POST",
+      "middleware": [
+        "LoggerMiddleware"
+      ],
+      "path": "/api/orders",
+      "pipes": [
+        "ValidationPipe"
+      ],
+      "steps": [
+        {
+          "from": "OrdersController",
+          "kind": "call",
+          "label": "create",
+          "to": "OrdersService"
+        },
+        {
+          "from": "OrdersService",
+          "kind": "call",
+          "label": "assertActive",
+          "to": "UsersService"
+        },
+        {
+          "from": "UsersService",
+          "kind": "db",
+          "label": "findById",
+          "to": "DB Profile"
+        },
+        {
+          "from": "OrdersService",
+          "kind": "db",
+          "label": "save",
+          "to": "DB Order"
+        },
+        {
+          "from": "OrdersService",
+          "kind": "external",
+          "label": "post",
+          "to": "External HTTP"
+        },
+        {
+          "from": "OrdersService",
+          "kind": "async",
+          "label": "add",
+          "to": "Queue emails"
+        }
+      ]
+    },
+    {
+      "controller": "OrdersController",
+      "file": "src/orders/orders.controller.ts",
+      "framework": "nestjs",
+      "guards": [],
+      "handler": "remove",
+      "id": "DELETE /api/orders/:id",
+      "interceptors": [],
+      "method": "DELETE",
+      "middleware": [
+        "LoggerMiddleware"
+      ],
+      "path": "/api/orders/:id",
+      "pipes": [
+        "ValidationPipe"
+      ],
+      "steps": [
+        {
+          "from": "OrdersController",
+          "kind": "call",
+          "label": "remove",
+          "to": "OrdersService"
+        },
+        {
+          "from": "OrdersService",
+          "kind": "db",
+          "label": "delete",
+          "to": "DB Order"
+        }
+      ]
+    },
+    {
+      "controller": "OrdersController",
+      "file": "src/orders/orders.controller.ts",
+      "framework": "nestjs",
+      "guards": [],
+      "handler": "find",
+      "id": "GET /api/orders/:id",
+      "interceptors": [],
+      "method": "GET",
+      "middleware": [
+        "LoggerMiddleware"
+      ],
+      "path": "/api/orders/:id",
+      "pipes": [
+        "ValidationPipe",
+        "ParseUUIDPipe"
+      ],
+      "steps": [
+        {
+          "from": "OrdersController",
+          "kind": "call",
+          "label": "find",
+          "to": "OrdersService"
+        },
+        {
+          "from": "OrdersService",
+          "kind": "db",
+          "label": "findOneBy",
+          "to": "DB Order"
+        }
+      ]
+    },
+    {
+      "controller": "Handler",
+      "file": "src/billing/routes.ts",
+      "framework": "express",
+      "guards": [],
+      "handler": "(inline)",
+      "id": "GET /billing/invoices",
+      "interceptors": [],
+      "method": "GET",
+      "middleware": [],
+      "path": "/billing/invoices",
+      "pipes": [],
+      "steps": [
+        {
+          "from": "Handler",
+          "kind": "call",
+          "label": "list",
+          "to": "invoices"
+        }
+      ]
+    },
+    {
+      "controller": "Handler",
+      "file": "src/billing/routes.ts",
+      "framework": "express",
+      "guards": [],
+      "handler": "createInvoice",
+      "id": "POST /billing/invoices",
+      "interceptors": [],
+      "method": "POST",
+      "middleware": [
+        "requireAuth"
+      ],
+      "path": "/billing/invoices",
+      "pipes": [],
+      "steps": []
+    }
+  ],
+  "files": [
+    {
+      "externals": [
+        "@nestjs/common"
+      ],
+      "imports": [
+        "src/orders/orders.module.ts",
+        "src/shared/logger.middleware.ts",
+        "src/users/users.module.ts"
+      ],
+      "module": "(root)",
+      "path": "src/app.module.ts",
+      "symbols": [
+        {
+          "kind": "class",
+          "name": "AppModule",
+          "signature": "configure(MiddlewareConsumer): void"
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [],
+      "module": "billing",
+      "path": "src/billing/invoices.ts",
+      "symbols": [
+        {
+          "kind": "const",
+          "name": "invoices",
+          "signature": ""
+        }
+      ]
+    },
+    {
+      "externals": [
+        "express"
+      ],
+      "imports": [
+        "src/billing/invoices.ts"
+      ],
+      "module": "billing",
+      "path": "src/billing/routes.ts",
+      "symbols": []
+    },
+    {
+      "externals": [
+        "@nestjs/common",
+        "@nestjs/core"
+      ],
+      "imports": [
+        "src/app.module.ts"
+      ],
+      "module": "(root)",
+      "path": "src/main.ts",
+      "symbols": [
+        {
+          "kind": "function",
+          "name": "bootstrap",
+          "signature": "(): Promise<void>"
+        }
+      ]
+    },
+    {
+      "externals": [
+        "typeorm"
+      ],
+      "imports": [
+        "src/shared/base.entity.ts",
+        "src/users/user.entity.ts"
+      ],
+      "module": "orders",
+      "path": "src/orders/order.entity.ts",
+      "symbols": [
+        {
+          "kind": "class",
+          "name": "Order",
+          "signature": ""
+        }
+      ]
+    },
+    {
+      "externals": [
+        "@nestjs/common"
+      ],
+      "imports": [
+        "src/orders/orders.service.ts",
+        "src/shared/auth.guard.ts"
+      ],
+      "module": "orders",
+      "path": "src/orders/orders.controller.ts",
+      "symbols": [
+        {
+          "kind": "class",
+          "name": "OrdersController",
+          "signature": "create({ userId: string }); find(string); remove(string)"
+        }
+      ]
+    },
+    {
+      "externals": [
+        "@nestjs/common",
+        "@nestjs/typeorm"
+      ],
+      "imports": [
+        "src/orders/order.entity.ts",
+        "src/orders/orders.controller.ts",
+        "src/orders/orders.service.ts",
+        "src/users/users.module.ts"
+      ],
+      "module": "orders",
+      "path": "src/orders/orders.module.ts",
+      "symbols": [
+        {
+          "kind": "class",
+          "name": "OrdersModule",
+          "signature": ""
+        }
+      ]
+    },
+    {
+      "externals": [
+        "@nestjs/axios",
+        "@nestjs/bullmq",
+        "@nestjs/typeorm",
+        "bullmq",
+        "typeorm"
+      ],
+      "imports": [
+        "src/orders/order.entity.ts",
+        "src/users/users.service.ts"
+      ],
+      "module": "orders",
+      "path": "src/orders/orders.service.ts",
+      "symbols": [
+        {
+          "kind": "class",
+          "name": "OrdersService",
+          "signature": "create(string); find(string); remove(string)"
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [],
+      "module": "shared",
+      "path": "src/shared/auth.guard.ts",
+      "symbols": [
+        {
+          "kind": "class",
+          "name": "AuthGuard",
+          "signature": "canActivate(): boolean"
+        }
+      ]
+    },
+    {
+      "externals": [
+        "typeorm"
+      ],
+      "imports": [],
+      "module": "shared",
+      "path": "src/shared/base.entity.ts",
+      "symbols": [
+        {
+          "kind": "class",
+          "name": "BaseEntity",
+          "signature": ""
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [],
+      "module": "shared",
+      "path": "src/shared/logger.middleware.ts",
+      "symbols": [
+        {
+          "kind": "class",
+          "name": "LoggerMiddleware",
+          "signature": "use(unknown, unknown, () => void): void"
+        }
+      ]
+    },
+    {
+      "externals": [
+        "@nestjs/mongoose",
+        "mongoose"
+      ],
+      "imports": [],
+      "module": "users",
+      "path": "src/users/profile.schema.ts",
+      "symbols": [
+        {
+          "kind": "const",
+          "name": "AddressSchema",
+          "signature": ""
+        },
+        {
+          "kind": "class",
+          "name": "Profile",
+          "signature": ""
+        },
+        {
+          "kind": "const",
+          "name": "ProfileSchema",
+          "signature": ""
+        }
+      ]
+    },
+    {
+      "externals": [
+        "typeorm"
+      ],
+      "imports": [
+        "src/orders/order.entity.ts",
+        "src/shared/base.entity.ts"
+      ],
+      "module": "users",
+      "path": "src/users/user.entity.ts",
+      "symbols": [
+        {
+          "kind": "class",
+          "name": "User",
+          "signature": ""
+        }
+      ]
+    },
+    {
+      "externals": [
+        "@nestjs/common"
+      ],
+      "imports": [
+        "src/orders/orders.module.ts",
+        "src/users/users.service.ts"
+      ],
+      "module": "users",
+      "path": "src/users/users.module.ts",
+      "symbols": [
+        {
+          "kind": "class",
+          "name": "UsersModule",
+          "signature": ""
+        }
+      ]
+    },
+    {
+      "externals": [
+        "@nestjs/mongoose"
+      ],
+      "imports": [
+        "src/users/profile.schema.ts"
+      ],
+      "module": "users",
+      "path": "src/users/users.service.ts",
+      "symbols": [
+        {
+          "kind": "class",
+          "name": "UsersService",
+          "signature": "assertActive(string): Promise<void>"
+        }
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "files": [
+        "src/app.module.ts",
+        "src/main.ts"
+      ],
+      "id": "(root)"
+    },
+    {
+      "files": [
+        "src/billing/invoices.ts",
+        "src/billing/routes.ts"
+      ],
+      "id": "billing"
+    },
+    {
+      "files": [
+        "src/orders/order.entity.ts",
+        "src/orders/orders.controller.ts",
+        "src/orders/orders.module.ts",
+        "src/orders/orders.service.ts"
+      ],
+      "id": "orders"
+    },
+    {
+      "files": [
+        "src/shared/auth.guard.ts",
+        "src/shared/base.entity.ts",
+        "src/shared/logger.middleware.ts"
+      ],
+      "id": "shared"
+    },
+    {
+      "files": [
+        "src/users/profile.schema.ts",
+        "src/users/user.entity.ts",
+        "src/users/users.module.ts",
+        "src/users/users.service.ts"
+      ],
+      "id": "users"
+    }
+  ],
+  "nestModules": [
+    {
+      "controllers": [],
+      "exports": [],
+      "file": "src/app.module.ts",
+      "forwardRefs": [],
+      "global": false,
+      "imports": [
+        "OrdersModule",
+        "UsersModule"
+      ],
+      "name": "AppModule",
+      "providers": []
+    },
+    {
+      "controllers": [
+        "OrdersController"
+      ],
+      "exports": [
+        "OrdersService"
+      ],
+      "file": "src/orders/orders.module.ts",
+      "forwardRefs": [
+        "UsersModule"
+      ],
+      "global": false,
+      "imports": [
+        "TypeOrmModule",
+        "UsersModule"
+      ],
+      "name": "OrdersModule",
+      "providers": [
+        "OrdersService"
+      ]
+    },
+    {
+      "controllers": [],
+      "exports": [
+        "UsersService"
+      ],
+      "file": "src/users/users.module.ts",
+      "forwardRefs": [
+        "OrdersModule"
+      ],
+      "global": false,
+      "imports": [
+        "OrdersModule"
+      ],
+      "name": "UsersModule",
+      "providers": [
+        "UsersService"
+      ]
+    }
+  ],
+  "schemaVersion": 1,
+  "tables": [
+    {
+      "columns": [
+        {
+          "fk": false,
+          "name": "_id",
+          "nullable": false,
+          "pk": true,
+          "type": "ObjectId",
+          "unique": true
+        },
+        {
+          "fk": false,
+          "name": "city",
+          "nullable": false,
+          "pk": false,
+          "type": "String",
+          "unique": false
+        },
+        {
+          "fk": false,
+          "name": "zip",
+          "nullable": true,
+          "pk": false,
+          "type": "String",
+          "unique": false
+        }
+      ],
+      "file": "src/users/profile.schema.ts",
+      "id": "mongoose:Address",
+      "indexes": [],
+      "kind": "collection",
+      "name": "Address",
+      "relations": [],
+      "source": "mongoose"
+    },
+    {
+      "columns": [
+        {
+          "fk": false,
+          "name": "_id",
+          "nullable": false,
+          "pk": true,
+          "type": "ObjectId",
+          "unique": true
+        },
+        {
+          "fk": false,
+          "name": "userId",
+          "nullable": false,
+          "pk": false,
+          "type": "string",
+          "unique": true
+        },
+        {
+          "fk": true,
+          "name": "avatar",
+          "nullable": true,
+          "pk": false,
+          "type": "ObjectId",
+          "unique": false
+        },
+        {
+          "fk": false,
+          "name": "addresses",
+          "nullable": true,
+          "pk": false,
+          "type": "AddressSchema[]",
+          "unique": false
+        }
+      ],
+      "file": "src/users/profile.schema.ts",
+      "id": "mongoose:Profile",
+      "indexes": [
+        {
+          "columns": [
+            "userId"
+          ],
+          "unique": true
+        }
+      ],
+      "kind": "collection",
+      "name": "Profile",
+      "relations": [
+        {
+          "column": "addresses",
+          "kind": "embedded",
+          "to": "Address"
+        },
+        {
+          "column": "avatar",
+          "kind": "reference",
+          "to": "Avatar"
+        }
+      ],
+      "source": "mongoose"
+    },
+    {
+      "columns": [
+        {
+          "fk": false,
+          "name": "id",
+          "nullable": false,
+          "pk": true,
+          "type": "Int",
+          "unique": false
+        },
+        {
+          "fk": true,
+          "name": "invoice_id",
+          "nullable": false,
+          "pk": false,
+          "type": "Int",
+          "unique": false
+        },
+        {
+          "fk": false,
+          "name": "note",
+          "nullable": true,
+          "pk": false,
+          "type": "String",
+          "unique": false
+        }
+      ],
+      "file": "prisma/schema.prisma",
+      "id": "prisma:Line",
+      "indexes": [
+        {
+          "columns": [
+            "invoice_id"
+          ],
+          "unique": false
+        }
+      ],
+      "kind": "table",
+      "name": "Line",
+      "relations": [
+        {
+          "column": "invoice_id",
+          "kind": "many-to-one",
+          "onDelete": "Cascade",
+          "to": "invoices"
+        }
+      ],
+      "source": "prisma"
+    },
+    {
+      "columns": [
+        {
+          "fk": false,
+          "name": "id",
+          "nullable": false,
+          "pk": true,
+          "type": "Int",
+          "unique": false
+        }
+      ],
+      "file": "prisma/schema.prisma",
+      "id": "prisma:Tag",
+      "indexes": [],
+      "kind": "table",
+      "name": "Tag",
+      "relations": [],
+      "source": "prisma"
+    },
+    {
+      "columns": [
+        {
+          "fk": false,
+          "name": "id",
+          "nullable": false,
+          "pk": true,
+          "type": "Int",
+          "unique": false
+        },
+        {
+          "fk": false,
+          "name": "number",
+          "nullable": false,
+          "pk": false,
+          "type": "String",
+          "unique": true
+        }
+      ],
+      "file": "prisma/schema.prisma",
+      "id": "prisma:invoices",
+      "indexes": [],
+      "kind": "table",
+      "name": "invoices",
+      "relations": [
+        {
+          "kind": "many-to-many",
+          "to": "Tag"
+        }
+      ],
+      "source": "prisma"
+    },
+    {
+      "columns": [
+        {
+          "fk": false,
+          "name": "id",
+          "nullable": false,
+          "pk": true,
+          "type": "uuid",
+          "unique": false
+        },
+        {
+          "fk": false,
+          "name": "status",
+          "nullable": false,
+          "pk": false,
+          "type": "text",
+          "unique": false
+        },
+        {
+          "fk": true,
+          "name": "user_id",
+          "nullable": false,
+          "pk": false,
+          "type": "uuid",
+          "unique": false
+        },
+        {
+          "fk": false,
+          "name": "created_at",
+          "nullable": false,
+          "pk": false,
+          "type": "timestamp",
+          "unique": false
+        },
+        {
+          "fk": false,
+          "name": "total",
+          "nullable": true,
+          "pk": false,
+          "type": "numeric(10, 2)",
+          "unique": false
+        }
+      ],
+      "file": "migrations/001_init.sql",
+      "id": "sql:orders",
+      "indexes": [
+        {
+          "columns": [
+            "status"
+          ],
+          "unique": false
+        }
+      ],
+      "kind": "table",
+      "name": "orders",
+      "relations": [
+        {
+          "column": "user_id",
+          "kind": "many-to-one",
+          "onDelete": "CASCADE",
+          "to": "users"
+        }
+      ],
+      "source": "sql"
+    },
+    {
+      "columns": [
+        {
+          "fk": false,
+          "name": "id",
+          "nullable": false,
+          "pk": true,
+          "type": "uuid",
+          "unique": true
+        },
+        {
+          "fk": false,
+          "name": "email",
+          "nullable": false,
+          "pk": false,
+          "type": "varchar(255)",
+          "unique": true
+        },
+        {
+          "fk": false,
+          "name": "created_at",
+          "nullable": false,
+          "pk": false,
+          "type": "timestamp",
+          "unique": false
+        }
+      ],
+      "file": "migrations/001_init.sql",
+      "id": "sql:users",
+      "indexes": [],
+      "kind": "table",
+      "name": "users",
+      "relations": [],
+      "source": "sql"
+    },
+    {
+      "columns": [
+        {
+          "fk": false,
+          "name": "id",
+          "nullable": false,
+          "pk": true,
+          "type": "uuid",
+          "unique": false
+        },
+        {
+          "fk": false,
+          "name": "created_at",
+          "nullable": false,
+          "pk": false,
+          "type": "timestamp",
+          "unique": false
+        },
+        {
+          "fk": false,
+          "name": "status",
+          "nullable": false,
+          "pk": false,
+          "type": "string",
+          "unique": false
+        },
+        {
+          "fk": false,
+          "name": "total",
+          "nullable": true,
+          "pk": false,
+          "type": "decimal",
+          "unique": false
+        },
+        {
+          "fk": true,
+          "name": "user_id",
+          "nullable": false,
+          "pk": false,
+          "type": "uuid",
+          "unique": false
+        }
+      ],
+      "file": "src/orders/order.entity.ts",
+      "id": "typeorm:orders",
+      "indexes": [
+        {
+          "columns": [
+            "status"
+          ],
+          "unique": false
+        }
+      ],
+      "kind": "table",
+      "name": "orders",
+      "relations": [
+        {
+          "column": "user_id",
+          "kind": "many-to-one",
+          "onDelete": "CASCADE",
+          "to": "users"
+        }
+      ],
+      "source": "typeorm"
+    },
+    {
+      "columns": [
+        {
+          "fk": false,
+          "name": "id",
+          "nullable": false,
+          "pk": true,
+          "type": "uuid",
+          "unique": false
+        },
+        {
+          "fk": false,
+          "name": "created_at",
+          "nullable": false,
+          "pk": false,
+          "type": "timestamp",
+          "unique": false
+        },
+        {
+          "fk": false,
+          "name": "email",
+          "nullable": false,
+          "pk": false,
+          "type": "string",
+          "unique": true
+        }
+      ],
+      "file": "src/users/user.entity.ts",
+      "id": "typeorm:users",
+      "indexes": [],
+      "kind": "table",
+      "name": "users",
+      "relations": [
+        {
+          "kind": "many-to-many",
+          "to": "users"
+        }
+      ],
+      "source": "typeorm"
+    }
+  ],
+  "unverified": []
+}

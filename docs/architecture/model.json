@@ -1,0 +1,1363 @@
+{
+  "dependencies": [
+    {
+      "from": "(root)",
+      "kind": "import",
+      "to": "analyzers"
+    },
+    {
+      "from": "(root)",
+      "kind": "import",
+      "to": "cli"
+    },
+    {
+      "from": "(root)",
+      "kind": "import",
+      "to": "core"
+    },
+    {
+      "from": "(root)",
+      "kind": "import",
+      "to": "diagrammers"
+    },
+    {
+      "from": "(root)",
+      "kind": "import",
+      "to": "extractors"
+    },
+    {
+      "from": "(root)",
+      "kind": "import",
+      "to": "reporters"
+    },
+    {
+      "from": "analyzers",
+      "kind": "import",
+      "to": "core"
+    },
+    {
+      "from": "cli",
+      "kind": "import",
+      "to": "analyzers"
+    },
+    {
+      "from": "cli",
+      "kind": "import",
+      "to": "core"
+    },
+    {
+      "from": "cli",
+      "kind": "import",
+      "to": "diagrammers"
+    },
+    {
+      "from": "cli",
+      "kind": "import",
+      "to": "extractors"
+    },
+    {
+      "from": "cli",
+      "kind": "import",
+      "to": "integrations"
+    },
+    {
+      "from": "cli",
+      "kind": "import",
+      "to": "reporters"
+    },
+    {
+      "from": "diagrammers",
+      "kind": "import",
+      "to": "core"
+    },
+    {
+      "from": "extractors",
+      "kind": "import",
+      "to": "core"
+    },
+    {
+      "from": "integrations",
+      "kind": "import",
+      "to": "core"
+    },
+    {
+      "from": "integrations",
+      "kind": "import",
+      "to": "diagrammers"
+    },
+    {
+      "from": "reporters",
+      "kind": "import",
+      "to": "core"
+    },
+    {
+      "from": "reporters",
+      "kind": "import",
+      "to": "diagrammers"
+    }
+  ],
+  "endpoints": [],
+  "files": [
+    {
+      "externals": [],
+      "imports": [
+        "src/core/index.ts"
+      ],
+      "module": "analyzers",
+      "path": "src/analyzers/drift/index.ts",
+      "symbols": [
+        {
+          "kind": "interface",
+          "name": "DriftInput",
+          "signature": "documented?: ArchModel; current: ArchModel; threshold: number; accepted?: string[]; staleDiagrams?: string[]"
+        },
+        {
+          "kind": "function",
+          "name": "detectDrift",
+          "signature": "(DriftInput): DriftReport"
+        },
+        {
+          "kind": "function",
+          "name": "diffModels",
+          "signature": "(ArchModel, ArchModel): Delta[]"
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [
+        "src/core/index.ts"
+      ],
+      "module": "analyzers",
+      "path": "src/analyzers/graph/index.ts",
+      "symbols": [
+        {
+          "kind": "function",
+          "name": "analyze",
+          "signature": "(ArchModel): Findings"
+        },
+        {
+          "kind": "function",
+          "name": "fanIn",
+          "signature": "(readonly { from: string; to: string }[]): Findings['fanIn']"
+        },
+        {
+          "kind": "function",
+          "name": "findCycles",
+          "signature": "(readonly { from: string; to: string }[]): string[][]"
+        },
+        {
+          "kind": "function",
+          "name": "nestEdges",
+          "signature": "(ArchModel): { from: string; to: string }[]"
+        },
+        {
+          "kind": "function",
+          "name": "schemaMismatches",
+          "signature": "(Table[]): string[]"
+        },
+        {
+          "kind": "function",
+          "name": "unguarded",
+          "signature": "(Endpoint[]): Endpoint[]"
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [
+        "src/cli/main.ts"
+      ],
+      "module": "cli",
+      "path": "src/cli/bin.ts",
+      "symbols": []
+    },
+    {
+      "externals": [],
+      "imports": [
+        "src/cli/main.ts",
+        "src/cli/pipeline.ts"
+      ],
+      "module": "cli",
+      "path": "src/cli/index.ts",
+      "symbols": []
+    },
+    {
+      "externals": [],
+      "imports": [
+        "src/analyzers/drift/index.ts",
+        "src/analyzers/graph/index.ts",
+        "src/cli/pipeline.ts",
+        "src/core/index.ts",
+        "src/diagrammers/index.ts",
+        "src/extractors/index.ts",
+        "src/integrations/index.ts",
+        "src/reporters/index.ts"
+      ],
+      "module": "cli",
+      "path": "src/cli/main.ts",
+      "symbols": [
+        {
+          "kind": "const",
+          "name": "HELP",
+          "signature": ""
+        },
+        {
+          "kind": "interface",
+          "name": "Io",
+          "signature": "out: (line: string) => void; err: (line: string) => void; env: NodeJS.ProcessEnv"
+        },
+        {
+          "kind": "const",
+          "name": "VERSION",
+          "signature": ""
+        },
+        {
+          "kind": "function",
+          "name": "main",
+          "signature": "(string[], Io): number"
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [
+        "src/analyzers/drift/index.ts",
+        "src/analyzers/graph/index.ts",
+        "src/core/index.ts",
+        "src/diagrammers/index.ts",
+        "src/extractors/index.ts",
+        "src/integrations/index.ts"
+      ],
+      "module": "cli",
+      "path": "src/cli/pipeline.ts",
+      "symbols": [
+        {
+          "kind": "interface",
+          "name": "PipelineOptions",
+          "signature": "threshold?: number; baseline?: string"
+        },
+        {
+          "kind": "interface",
+          "name": "PipelineResult",
+          "signature": "model: ArchModel; findings: Findings; diagrams: Diagram[]; drift: DriftReport"
+        },
+        {
+          "kind": "function",
+          "name": "runPipeline",
+          "signature": "(Config, ?PipelineOptions): PipelineResult"
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [
+        "src/core/errors.ts",
+        "src/core/fs.ts"
+      ],
+      "module": "core",
+      "path": "src/core/config.ts",
+      "symbols": [
+        {
+          "kind": "interface",
+          "name": "Config",
+          "signature": "root: string; sourceRoots: string[]; ignore: string[]; sql: string[]; moduleDepth: number; outDir: string; reportDir: string; drift: { threshold: number; baseline: string }"
+        },
+        {
+          "kind": "function",
+          "name": "expandBraces",
+          "signature": "(string): string[]"
+        },
+        {
+          "kind": "function",
+          "name": "loadConfig",
+          "signature": "(string, ?string): Config"
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [],
+      "module": "core",
+      "path": "src/core/errors.ts",
+      "symbols": [
+        {
+          "kind": "class",
+          "name": "ArchplumbError",
+          "signature": ""
+        },
+        {
+          "kind": "class",
+          "name": "ConfigError",
+          "signature": ""
+        },
+        {
+          "kind": "class",
+          "name": "DependencyError",
+          "signature": ""
+        },
+        {
+          "kind": "const",
+          "name": "EXIT",
+          "signature": ""
+        },
+        {
+          "kind": "class",
+          "name": "ExtractError",
+          "signature": ""
+        },
+        {
+          "kind": "class",
+          "name": "UsageError",
+          "signature": ""
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [
+        "src/core/errors.ts",
+        "src/core/util.ts"
+      ],
+      "module": "core",
+      "path": "src/core/fs.ts",
+      "symbols": [
+        {
+          "kind": "function",
+          "name": "listFiles",
+          "signature": "(string): string[]"
+        },
+        {
+          "kind": "function",
+          "name": "readText",
+          "signature": "(string): string"
+        },
+        {
+          "kind": "function",
+          "name": "resolveInside",
+          "signature": "(string, string): string"
+        },
+        {
+          "kind": "function",
+          "name": "writeText",
+          "signature": "(string, string): void"
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [
+        "src/core/config.ts",
+        "src/core/errors.ts",
+        "src/core/fs.ts",
+        "src/core/registry.ts",
+        "src/core/snapshot.ts",
+        "src/core/types.ts",
+        "src/core/util.ts"
+      ],
+      "module": "core",
+      "path": "src/core/index.ts",
+      "symbols": []
+    },
+    {
+      "externals": [],
+      "imports": [
+        "src/core/config.ts",
+        "src/core/types.ts"
+      ],
+      "module": "core",
+      "path": "src/core/registry.ts",
+      "symbols": [
+        {
+          "kind": "interface",
+          "name": "ExtractContext",
+          "signature": "config: Config; files: string[]; model: ArchModel"
+        },
+        {
+          "kind": "interface",
+          "name": "Extractor",
+          "signature": "name: string; extract(context: ExtractContext): void"
+        },
+        {
+          "kind": "class",
+          "name": "Registry",
+          "signature": "list(): Extractor[]; register(Extractor): this"
+        },
+        {
+          "kind": "function",
+          "name": "emptyModel",
+          "signature": "(): ArchModel"
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [
+        "src/core/types.ts",
+        "src/core/util.ts"
+      ],
+      "module": "core",
+      "path": "src/core/snapshot.ts",
+      "symbols": [
+        {
+          "kind": "function",
+          "name": "modelHash",
+          "signature": "(ArchModel): string"
+        },
+        {
+          "kind": "function",
+          "name": "snapshot",
+          "signature": "(ArchModel): string"
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [],
+      "module": "core",
+      "path": "src/core/types.ts",
+      "symbols": [
+        {
+          "kind": "interface",
+          "name": "ArchModel",
+          "signature": "schemaVersion: 1; modules: ModuleNode[]; dependencies: Dependency[]; files: SourceFileInfo[]; nestModules: NestModuleNode[]; endpoints: Endpoint[]; tables: Table[]; unverified: string[]"
+        },
+        {
+          "kind": "type",
+          "name": "Backend",
+          "signature": "'mermaid' | 'd2' | 'dot'"
+        },
+        {
+          "kind": "interface",
+          "name": "Column",
+          "signature": "name: string; type: string; pk: boolean; fk: boolean; unique: boolean; nullable: boolean"
+        },
+        {
+          "kind": "interface",
+          "name": "Delta",
+          "signature": "id: string; type: DeltaType; kind: 'module' | 'symbol' | 'dependency' | 'table' | 'endpoint' | 'diagram'; subject: string; detail: string; file?: string; line?: number"
+        },
+        {
+          "kind": "type",
+          "name": "DeltaType",
+          "signature": "| 'added' | 'removed' | 'renamed' | 'moved' | 'signature-changed' | 'dep-added' | 'dep-removed' | 'table-changed' | 'stale'"
+        },
+        {
+          "kind": "interface",
+          "name": "Dependency",
+          "signature": "from: string; to: string; kind: 'import' | 'type-import'"
+        },
+        {
+          "kind": "interface",
+          "name": "Diagram",
+          "signature": "picture: Picture; type: DiagramType; title: string; path: string; content: string; notes: string[]"
+        },
+        {
+          "kind": "type",
+          "name": "DiagramType",
+          "signature": "'arch' | 'deps' | 'er' | 'flow' | 'drift'"
+        },
+        {
+          "kind": "interface",
+          "name": "DriftReport",
+          "signature": "documented: boolean; deltas: Delta[]; accepted: Delta[]; threshold: number; passed: boolean"
+        },
+        {
+          "kind": "interface",
+          "name": "Endpoint",
+          "signature": "id: string; method: string; path: string; framework: 'nestjs' | 'express'; controller: string; handler: string; file: string; line?: number; middleware: string[]; guards: string[]; interceptors: string[]; pipes: string[]; steps: FlowStep[]"
+        },
+        {
+          "kind": "interface",
+          "name": "Findings",
+          "signature": "cycles: string[][]; fanIn: { module: string; dependents: number }[]; unguarded: Endpoint[]; schemaMismatches: string[]"
+        },
+        {
+          "kind": "interface",
+          "name": "FlowStep",
+          "signature": "from: string; to: string; label: string; kind: 'call' | 'db' | 'external' | 'async'"
+        },
+        {
+          "kind": "interface",
+          "name": "GraphPicture",
+          "signature": "kind: 'graph'; groups?: { id: string; label: string }[]; nodes: { id: string; label: string; group?: string; shape?: 'box' | 'actor' | 'store' | 'queue' | 'external'; /** Lines listed under the title, e.g. table columns. */ rows?: string[]; }[]; edges: { from: string; to: string; label?: string; dashed?: boolean; highlight?: boolean; /** Row of `from` the edge starts at. */ row?: number; }[]"
+        },
+        {
+          "kind": "interface",
+          "name": "Index",
+          "signature": "columns: string[]; unique: boolean"
+        },
+        {
+          "kind": "interface",
+          "name": "ModuleNode",
+          "signature": "id: string; files: string[]"
+        },
+        {
+          "kind": "interface",
+          "name": "NestModuleNode",
+          "signature": "name: string; file: string; global: boolean; imports: string[]; forwardRefs: string[]; providers: string[]; controllers: string[]; exports: string[]"
+        },
+        {
+          "kind": "type",
+          "name": "Picture",
+          "signature": "GraphPicture | SequencePicture"
+        },
+        {
+          "kind": "interface",
+          "name": "Relation",
+          "signature": "to: string; kind: 'one-to-one' | 'many-to-one' | 'many-to-many' | 'reference' | 'embedded'; column?: string; onDelete?: string"
+        },
+        {
+          "kind": "interface",
+          "name": "SequencePicture",
+          "signature": "kind: 'sequence'; participants: string[]; messages: { from: string; to: string; label: string; kind: 'call' | 'async' | 'return' }[]; notes: string[]"
+        },
+        {
+          "kind": "interface",
+          "name": "SourceFileInfo",
+          "signature": "path: string; module: string; imports: string[]; externals: string[]; symbols: SymbolInfo[]"
+        },
+        {
+          "kind": "interface",
+          "name": "SymbolInfo",
+          "signature": "name: string; kind: 'class' | 'function' | 'interface' | 'type' | 'const' | 'enum'; signature: string; line?: number"
+        },
+        {
+          "kind": "interface",
+          "name": "Table",
+          "signature": "id: string; name: string; source: TableSource; kind: 'table' | 'collection'; file: string; line?: number; columns: Column[]; indexes: Index[]; relations: Relation[]"
+        },
+        {
+          "kind": "type",
+          "name": "TableSource",
+          "signature": "'sql' | 'prisma' | 'typeorm' | 'mongoose'"
+        }
+      ]
+    },
+    {
+      "externals": [
+        "typescript"
+      ],
+      "imports": [
+        "src/core/errors.ts"
+      ],
+      "module": "core",
+      "path": "src/core/typescript-loader.ts",
+      "symbols": [
+        {
+          "kind": "const",
+          "name": "TYPESCRIPT_VERSION",
+          "signature": ""
+        },
+        {
+          "kind": "function",
+          "name": "dependencyDir",
+          "signature": "(): string"
+        },
+        {
+          "kind": "function",
+          "name": "loadTypeScript",
+          "signature": "((string | URL)[]): typeof TypeScript"
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [],
+      "module": "core",
+      "path": "src/core/util.ts",
+      "symbols": [
+        {
+          "kind": "function",
+          "name": "compare",
+          "signature": "(string, string): number"
+        },
+        {
+          "kind": "function",
+          "name": "globToRegExp",
+          "signature": "(string): RegExp"
+        },
+        {
+          "kind": "function",
+          "name": "hash",
+          "signature": "(string): string"
+        },
+        {
+          "kind": "function",
+          "name": "slug",
+          "signature": "(string): string"
+        },
+        {
+          "kind": "function",
+          "name": "sortBy",
+          "signature": "(readonly T[], (value: T) => string): T[]"
+        },
+        {
+          "kind": "function",
+          "name": "stableStringify",
+          "signature": "(unknown): string"
+        },
+        {
+          "kind": "function",
+          "name": "toPosix",
+          "signature": "(string): string"
+        },
+        {
+          "kind": "function",
+          "name": "unique",
+          "signature": "(Iterable<string>): string[]"
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [
+        "src/core/index.ts",
+        "src/diagrammers/graph.ts"
+      ],
+      "module": "diagrammers",
+      "path": "src/diagrammers/arch.ts",
+      "symbols": [
+        {
+          "kind": "function",
+          "name": "dependencyGraphs",
+          "signature": "(ArchModel, Backend): Diagram[]"
+        },
+        {
+          "kind": "function",
+          "name": "nestMap",
+          "signature": "(ArchModel, string[][], Backend): Diagram[]"
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [
+        "src/core/index.ts",
+        "src/diagrammers/graph.ts"
+      ],
+      "module": "diagrammers",
+      "path": "src/diagrammers/architecture.ts",
+      "symbols": [
+        {
+          "kind": "function",
+          "name": "architectureMap",
+          "signature": "(ArchModel, string[][], Backend): Diagram[]"
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [
+        "src/core/index.ts",
+        "src/diagrammers/text.ts"
+      ],
+      "module": "diagrammers",
+      "path": "src/diagrammers/drift.ts",
+      "symbols": [
+        {
+          "kind": "function",
+          "name": "driftDiagram",
+          "signature": "(ArchModel, Delta[]): Diagram | undefined"
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [
+        "src/core/index.ts",
+        "src/diagrammers/graph.ts",
+        "src/diagrammers/text.ts"
+      ],
+      "module": "diagrammers",
+      "path": "src/diagrammers/er.ts",
+      "symbols": [
+        {
+          "kind": "function",
+          "name": "erDiagrams",
+          "signature": "(ArchModel, Backend): Diagram[]"
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [
+        "src/core/index.ts",
+        "src/diagrammers/text.ts"
+      ],
+      "module": "diagrammers",
+      "path": "src/diagrammers/flow.ts",
+      "symbols": [
+        {
+          "kind": "function",
+          "name": "flowDiagrams",
+          "signature": "(ArchModel): Diagram[]"
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [
+        "src/core/index.ts",
+        "src/diagrammers/text.ts"
+      ],
+      "module": "diagrammers",
+      "path": "src/diagrammers/graph.ts",
+      "symbols": [
+        {
+          "kind": "const",
+          "name": "EXTENSION",
+          "signature": "Record<Backend, string>"
+        },
+        {
+          "kind": "type",
+          "name": "Graph",
+          "signature": "Omit<GraphPicture, 'kind'>"
+        },
+        {
+          "kind": "type",
+          "name": "Shape",
+          "signature": "NonNullable<Graph['nodes'][number]['shape']>"
+        },
+        {
+          "kind": "function",
+          "name": "graph",
+          "signature": "(DiagramType, string, string, Graph, Backend): Diagram"
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [
+        "src/core/index.ts",
+        "src/diagrammers/arch.ts",
+        "src/diagrammers/architecture.ts",
+        "src/diagrammers/drift.ts",
+        "src/diagrammers/er.ts",
+        "src/diagrammers/flow.ts",
+        "src/diagrammers/graph.ts",
+        "src/diagrammers/svg/index.ts"
+      ],
+      "module": "diagrammers",
+      "path": "src/diagrammers/index.ts",
+      "symbols": [
+        {
+          "kind": "interface",
+          "name": "DrawOptions",
+          "signature": "types?: DiagramType[]; backend?: Backend; cycles?: string[][]"
+        },
+        {
+          "kind": "const",
+          "name": "HEADER",
+          "signature": ""
+        },
+        {
+          "kind": "function",
+          "name": "draw",
+          "signature": "(ArchModel, ?DrawOptions): Diagram[]"
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [
+        "src/core/index.ts",
+        "src/diagrammers/graph.ts",
+        "src/diagrammers/svg/layout.ts"
+      ],
+      "module": "diagrammers",
+      "path": "src/diagrammers/svg/index.ts",
+      "symbols": [
+        {
+          "kind": "function",
+          "name": "toSvg",
+          "signature": "(Picture, string): string"
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [
+        "src/core/index.ts",
+        "src/diagrammers/graph.ts"
+      ],
+      "module": "diagrammers",
+      "path": "src/diagrammers/svg/layout.ts",
+      "symbols": [
+        {
+          "kind": "interface",
+          "name": "Box",
+          "signature": "id: string; x: number; y: number; width: number; height: number"
+        },
+        {
+          "kind": "const",
+          "name": "CHAR",
+          "signature": ""
+        },
+        {
+          "kind": "const",
+          "name": "HEADER",
+          "signature": ""
+        },
+        {
+          "kind": "interface",
+          "name": "Layout",
+          "signature": "width: number; height: number; boxes: Map<string, Box>; regions: { label: string; x: number; y: number; width: number; height: number }[]; waypoints: { x: number; y: number }[][]"
+        },
+        {
+          "kind": "const",
+          "name": "ROW",
+          "signature": ""
+        },
+        {
+          "kind": "function",
+          "name": "layout",
+          "signature": "(Graph): Layout"
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [
+        "src/core/index.ts"
+      ],
+      "module": "diagrammers",
+      "path": "src/diagrammers/text.ts",
+      "symbols": [
+        {
+          "kind": "function",
+          "name": "entity",
+          "signature": "(string): string"
+        },
+        {
+          "kind": "function",
+          "name": "label",
+          "signature": "(string): string"
+        },
+        {
+          "kind": "function",
+          "name": "nodeId",
+          "signature": "(string): string"
+        },
+        {
+          "kind": "function",
+          "name": "word",
+          "signature": "(string): string"
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [
+        "src/core/index.ts"
+      ],
+      "module": "extractors",
+      "path": "src/extractors/db/keys.ts",
+      "symbols": [
+        {
+          "kind": "function",
+          "name": "identifiesOneRow",
+          "signature": "(Table, string[]): boolean"
+        }
+      ]
+    },
+    {
+      "externals": [
+        "typescript"
+      ],
+      "imports": [
+        "src/core/index.ts",
+        "src/extractors/languages/ast.ts"
+      ],
+      "module": "extractors",
+      "path": "src/extractors/db/mongoose.ts",
+      "symbols": [
+        {
+          "kind": "function",
+          "name": "extractMongoose",
+          "signature": "(ParsedFile[], ArchModel): void"
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [
+        "src/core/index.ts",
+        "src/extractors/db/keys.ts"
+      ],
+      "module": "extractors",
+      "path": "src/extractors/db/prisma.ts",
+      "symbols": [
+        {
+          "kind": "function",
+          "name": "extractPrisma",
+          "signature": "({ path: string; text: string }[], ArchModel): void"
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [
+        "src/core/index.ts",
+        "src/extractors/db/keys.ts"
+      ],
+      "module": "extractors",
+      "path": "src/extractors/db/sql.ts",
+      "symbols": [
+        {
+          "kind": "function",
+          "name": "extractSql",
+          "signature": "({ path: string; text: string }[], ArchModel): void"
+        },
+        {
+          "kind": "function",
+          "name": "statements",
+          "signature": "(string): Statement[]"
+        }
+      ]
+    },
+    {
+      "externals": [
+        "typescript"
+      ],
+      "imports": [
+        "src/core/index.ts",
+        "src/extractors/languages/ast.ts",
+        "src/extractors/languages/classes.ts"
+      ],
+      "module": "extractors",
+      "path": "src/extractors/db/typeorm.ts",
+      "symbols": [
+        {
+          "kind": "function",
+          "name": "extractTypeOrm",
+          "signature": "(ParsedFile[], ArchModel, ClassIndex): void"
+        },
+        {
+          "kind": "function",
+          "name": "snakeCase",
+          "signature": "(string): string"
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [
+        "src/core/index.ts",
+        "src/extractors/db/mongoose.ts",
+        "src/extractors/db/prisma.ts",
+        "src/extractors/db/sql.ts",
+        "src/extractors/db/typeorm.ts",
+        "src/extractors/languages/ast.ts",
+        "src/extractors/languages/classes.ts",
+        "src/extractors/languages/express.ts",
+        "src/extractors/languages/nest.ts",
+        "src/extractors/languages/typescript.ts"
+      ],
+      "module": "extractors",
+      "path": "src/extractors/index.ts",
+      "symbols": [
+        {
+          "kind": "function",
+          "name": "defaultRegistry",
+          "signature": "(): Registry"
+        },
+        {
+          "kind": "function",
+          "name": "extract",
+          "signature": "(Config, ?Registry): ArchModel"
+        }
+      ]
+    },
+    {
+      "externals": [
+        "typescript"
+      ],
+      "imports": [],
+      "module": "extractors",
+      "path": "src/extractors/languages/ast.ts",
+      "symbols": [
+        {
+          "kind": "interface",
+          "name": "DecoratorInfo",
+          "signature": "name: string; args: readonly ts.Expression[]"
+        },
+        {
+          "kind": "interface",
+          "name": "ParsedFile",
+          "signature": "path: string; source: ts.SourceFile"
+        },
+        {
+          "kind": "function",
+          "name": "arrayItems",
+          "signature": "(ts.Expression | undefined): ts.Expression[]"
+        },
+        {
+          "kind": "function",
+          "name": "classes",
+          "signature": "(ParsedFile): ts.ClassDeclaration[]"
+        },
+        {
+          "kind": "function",
+          "name": "decorator",
+          "signature": "(ts.Node, string): DecoratorInfo | undefined"
+        },
+        {
+          "kind": "function",
+          "name": "decorators",
+          "signature": "(ts.Node): DecoratorInfo[]"
+        },
+        {
+          "kind": "function",
+          "name": "lineOf",
+          "signature": "(ts.Node): number"
+        },
+        {
+          "kind": "function",
+          "name": "oneLine",
+          "signature": "(string): string"
+        },
+        {
+          "kind": "function",
+          "name": "parseSource",
+          "signature": "(string, string): ParsedFile"
+        },
+        {
+          "kind": "function",
+          "name": "property",
+          "signature": "(ts.Node | undefined, string): ts.Expression | undefined"
+        },
+        {
+          "kind": "function",
+          "name": "refName",
+          "signature": "(ts.Expression): string"
+        },
+        {
+          "kind": "function",
+          "name": "stringValue",
+          "signature": "(ts.Node | undefined): string | undefined"
+        },
+        {
+          "kind": "function",
+          "name": "typeName",
+          "signature": "(ts.TypeNode | undefined): string | undefined"
+        },
+        {
+          "kind": "function",
+          "name": "walk",
+          "signature": "(ts.Node, (node: ts.Node) => void): void"
+        }
+      ]
+    },
+    {
+      "externals": [
+        "typescript"
+      ],
+      "imports": [
+        "src/extractors/languages/ast.ts"
+      ],
+      "module": "extractors",
+      "path": "src/extractors/languages/classes.ts",
+      "symbols": [
+        {
+          "kind": "type",
+          "name": "ClassIndex",
+          "signature": "Map<string, ClassInfo[]>"
+        },
+        {
+          "kind": "interface",
+          "name": "ClassInfo",
+          "signature": "name: string; file: string; node: ts.ClassDeclaration; injected: Map<string, Injected>"
+        },
+        {
+          "kind": "interface",
+          "name": "Injected",
+          "signature": "type?: string; token?: string; data?: string; queue?: string"
+        },
+        {
+          "kind": "function",
+          "name": "findClass",
+          "signature": "(ClassIndex, string, ?string[]): ClassInfo | undefined"
+        },
+        {
+          "kind": "function",
+          "name": "indexClasses",
+          "signature": "(ParsedFile[]): ClassIndex"
+        }
+      ]
+    },
+    {
+      "externals": [
+        "typescript"
+      ],
+      "imports": [
+        "src/core/index.ts",
+        "src/extractors/languages/ast.ts"
+      ],
+      "module": "extractors",
+      "path": "src/extractors/languages/express.ts",
+      "symbols": [
+        {
+          "kind": "function",
+          "name": "extractExpress",
+          "signature": "(ParsedFile[], ArchModel): void"
+        }
+      ]
+    },
+    {
+      "externals": [
+        "typescript"
+      ],
+      "imports": [
+        "src/core/index.ts",
+        "src/extractors/languages/ast.ts",
+        "src/extractors/languages/classes.ts"
+      ],
+      "module": "extractors",
+      "path": "src/extractors/languages/flow.ts",
+      "symbols": [
+        {
+          "kind": "interface",
+          "name": "FlowContext",
+          "signature": "index: ClassIndex; importsOf: (file: string) => string[]; tokens: Map<string, string>"
+        },
+        {
+          "kind": "function",
+          "name": "traceFlow",
+          "signature": "(FlowContext, ClassInfo, ts.MethodDeclaration): FlowStep[]"
+        }
+      ]
+    },
+    {
+      "externals": [
+        "typescript"
+      ],
+      "imports": [
+        "src/core/index.ts",
+        "src/extractors/languages/ast.ts",
+        "src/extractors/languages/classes.ts",
+        "src/extractors/languages/flow.ts"
+      ],
+      "module": "extractors",
+      "path": "src/extractors/languages/nest.ts",
+      "symbols": [
+        {
+          "kind": "function",
+          "name": "extractNest",
+          "signature": "(ParsedFile[], ArchModel, FlowContext): void"
+        }
+      ]
+    },
+    {
+      "externals": [
+        "typescript"
+      ],
+      "imports": [
+        "src/core/index.ts",
+        "src/extractors/languages/ast.ts"
+      ],
+      "module": "extractors",
+      "path": "src/extractors/languages/typescript.ts",
+      "symbols": [
+        {
+          "kind": "const",
+          "name": "SOURCE_EXT",
+          "signature": ""
+        },
+        {
+          "kind": "function",
+          "name": "extractTypeScript",
+          "signature": "(ExtractContext, ParsedFile[]): void"
+        },
+        {
+          "kind": "function",
+          "name": "moduleOf",
+          "signature": "(string, string[], number): string"
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [
+        "src/analyzers/drift/index.ts",
+        "src/analyzers/graph/index.ts",
+        "src/cli/pipeline.ts",
+        "src/core/index.ts",
+        "src/diagrammers/index.ts",
+        "src/extractors/index.ts",
+        "src/reporters/index.ts"
+      ],
+      "module": "(root)",
+      "path": "src/index.ts",
+      "symbols": []
+    },
+    {
+      "externals": [],
+      "imports": [
+        "src/core/index.ts",
+        "src/diagrammers/index.ts"
+      ],
+      "module": "integrations",
+      "path": "src/integrations/index.ts",
+      "symbols": [
+        {
+          "kind": "const",
+          "name": "MODEL_FILE",
+          "signature": ""
+        },
+        {
+          "kind": "function",
+          "name": "annotations",
+          "signature": "(Delta[]): string[]"
+        },
+        {
+          "kind": "function",
+          "name": "headCommit",
+          "signature": "(string): string | undefined"
+        },
+        {
+          "kind": "function",
+          "name": "readBaseline",
+          "signature": "(string): string[]"
+        },
+        {
+          "kind": "function",
+          "name": "readDocumented",
+          "signature": "(Config): ArchModel | undefined"
+        },
+        {
+          "kind": "function",
+          "name": "staleDiagrams",
+          "signature": "(Config, Diagram[]): string[]"
+        },
+        {
+          "kind": "function",
+          "name": "updateDocs",
+          "signature": "(Config, ArchModel, Diagram[]): string[]"
+        },
+        {
+          "kind": "function",
+          "name": "writeBaseline",
+          "signature": "(string, Delta[]): void"
+        }
+      ]
+    },
+    {
+      "externals": [],
+      "imports": [
+        "src/core/index.ts",
+        "src/diagrammers/index.ts"
+      ],
+      "module": "reporters",
+      "path": "src/reporters/index.ts",
+      "symbols": [
+        {
+          "kind": "const",
+          "name": "REPORT_FORMATS",
+          "signature": ""
+        },
+        {
+          "kind": "type",
+          "name": "ReportFormat",
+          "signature": "'md' | 'html' | 'json' | 'sarif'"
+        },
+        {
+          "kind": "interface",
+          "name": "ReportInput",
+          "signature": "model: ArchModel; findings: Findings; drift: DriftReport; diagrams: Diagram[]; version: string; commit?: string"
+        },
+        {
+          "kind": "function",
+          "name": "report",
+          "signature": "(ReportFormat, ReportInput): string"
+        }
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "files": [
+        "src/index.ts"
+      ],
+      "id": "(root)"
+    },
+    {
+      "files": [
+        "src/analyzers/drift/index.ts",
+        "src/analyzers/graph/index.ts"
+      ],
+      "id": "analyzers"
+    },
+    {
+      "files": [
+        "src/cli/bin.ts",
+        "src/cli/index.ts",
+        "src/cli/main.ts",
+        "src/cli/pipeline.ts"
+      ],
+      "id": "cli"
+    },
+    {
+      "files": [
+        "src/core/config.ts",
+        "src/core/errors.ts",
+        "src/core/fs.ts",
+        "src/core/index.ts",
+        "src/core/registry.ts",
+        "src/core/snapshot.ts",
+        "src/core/types.ts",
+        "src/core/typescript-loader.ts",
+        "src/core/util.ts"
+      ],
+      "id": "core"
+    },
+    {
+      "files": [
+        "src/diagrammers/arch.ts",
+        "src/diagrammers/architecture.ts",
+        "src/diagrammers/drift.ts",
+        "src/diagrammers/er.ts",
+        "src/diagrammers/flow.ts",
+        "src/diagrammers/graph.ts",
+        "src/diagrammers/index.ts",
+        "src/diagrammers/svg/index.ts",
+        "src/diagrammers/svg/layout.ts",
+        "src/diagrammers/text.ts"
+      ],
+      "id": "diagrammers"
+    },
+    {
+      "files": [
+        "src/extractors/db/keys.ts",
+        "src/extractors/db/mongoose.ts",
+        "src/extractors/db/prisma.ts",
+        "src/extractors/db/sql.ts",
+        "src/extractors/db/typeorm.ts",
+        "src/extractors/index.ts",
+        "src/extractors/languages/ast.ts",
+        "src/extractors/languages/classes.ts",
+        "src/extractors/languages/express.ts",
+        "src/extractors/languages/flow.ts",
+        "src/extractors/languages/nest.ts",
+        "src/extractors/languages/typescript.ts"
+      ],
+      "id": "extractors"
+    },
+    {
+      "files": [
+        "src/integrations/index.ts"
+      ],
+      "id": "integrations"
+    },
+    {
+      "files": [
+        "src/reporters/index.ts"
+      ],
+      "id": "reporters"
+    }
+  ],
+  "nestModules": [],
+  "schemaVersion": 1,
+  "tables": [],
+  "unverified": []
+}

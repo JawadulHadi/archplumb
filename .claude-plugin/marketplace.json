@@ -1,0 +1,12 @@
+{
+  "name": "archplumb",
+  "owner": { "name": "Jawadul Hadi", "url": "https://github.com/JawadulHadi" },
+  "description": "Architecture extraction, drift checking and diagrams for backend repositories.",
+  "plugins": [
+    {
+      "name": "archplumb",
+      "source": "./plugin",
+      "description": "Architecture diagrams, ER diagrams, request flows and a documentation drift gate, from your code."
+    }
+  ]
+}
