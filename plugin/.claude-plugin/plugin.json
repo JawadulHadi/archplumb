@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Draw architecture, database, dependency and request-flow diagrams from your TypeScript and SQL backend code, and catch drift from what you documented. Static analysis with its own SVG renderer.",
   "author": {
-    "name": "Jawadul Hadi",
+    "name": "Jawad Ul Hadi",
     "url": "https://github.com/JawadulHadi"
   },
   "license": "MIT",

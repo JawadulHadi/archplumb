@@ -11,7 +11,7 @@ tool inside.
 Everything that gets installed is in [plugin/](plugin/). See [plugin/README.md](plugin/README.md) for
 setup, commands, example prompts and troubleshooting, and [plugin/PRIVACY.md](plugin/PRIVACY.md).
 
-```
+```json
 /plugin marketplace add JawadulHadi/archplumb
 /plugin install archplumb@archplumb
 ```
@@ -39,7 +39,7 @@ Rendered from the sample project in `test/fixtures/shop`.
 `archplumb <command> [options]`
 
 | Command | Purpose |
-|---|---|
+| --- | --- |
 | `extract` | Write `model.json` (default `reports/model.json`) |
 | `drift` | Compare code with the documented architecture |
 | `draw` | Generate diagrams; with no filters, also refreshes the documented model |
@@ -49,7 +49,7 @@ Rendered from the sample project in `test/fixtures/shop`.
 | `all` | Extract, drift and report. `--update` refreshes the documentation instead of gating |
 
 | Option | Meaning |
-|---|---|
+| --- | --- |
 | `--root <dir>` | Repository to analyse |
 | `--config <file>` | Config file |
 | `--out <path>` | Output file or directory, inside the repository |
@@ -62,7 +62,7 @@ Rendered from the sample project in `test/fixtures/shop`.
 | `--accept` | Record current drift as accepted |
 
 | Exit code | Meaning |
-|---|---|
+| --- | --- |
 | 0 | Success |
 | 1 | Drift over threshold, or nothing documented |
 | 2 | Usage error |
