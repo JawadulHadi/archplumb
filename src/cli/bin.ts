@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 // Loading is deferred so a missing dependency prints instructions, not a stack trace.
 try {
   const { main } = await import('./main.js');

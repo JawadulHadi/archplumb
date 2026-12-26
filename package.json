@@ -1,10 +1,9 @@
 {
   "name": "archplumb",
   "version": "1.0.0",
-  "private": true,
   "description": "Deterministic extract, drift, draw and report pipeline for backend architecture.",
   "license": "MIT",
-  "author": "Jawad ul Hadi",
+  "author": "Jawad Ul Hadi",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/JawadulHadi/archplumb.git"
@@ -14,10 +13,10 @@
     "node": ">=20"
   },
   "bin": {
-    "archplumb": "plugin/lib/cli/bin.js"
+    "archplumb": "dist/cli/bin.js"
   },
   "exports": {
-    ".": "./plugin/lib/index.js"
+    ".": "./dist/index.js"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -26,16 +25,22 @@
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "test": "vitest run",
     "coverage": "vitest run --coverage",
-    "map": "node plugin/lib/cli/bin.js all --update",
-    "check": "npm run typecheck && npm run lint && npm run coverage && npm run build && node plugin/lib/cli/bin.js drift"
+    "map": "node dist/cli/bin.js all --update",
+    "check": "npm run typecheck && npm run lint && npm run coverage && npm run build && node dist/cli/bin.js drift",
+    "prepack": "npm run build"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.17.0",
     "prettier": "^3.10.3",
-    "typescript": "5.9.3",
     "typescript-eslint": "^8.77.0",
     "vitest": "^5.1.2"
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "typescript": "5.9.3"
   }
 }

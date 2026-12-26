@@ -1,6 +1,6 @@
 {
   "name": "archplumb",
-  "owner": { "name": "Jawadul Hadi", "url": "https://github.com/JawadulHadi" },
+  "owner": { "name": "Jawad Ul Hadi", "url": "https://github.com/JawadulHadi" },
   "description": "Architecture extraction, drift checking and diagrams for backend repositories.",
   "plugins": [
     {

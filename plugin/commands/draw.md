@@ -7,7 +7,7 @@ disable-model-invocation: true
 Read `${CLAUDE_PLUGIN_ROOT}/shared/ground-rules.md` first. Run this from the project root, adding only the archplumb options the user gave in "$ARGUMENTS":
 
 ```bash
-node "${CLAUDE_PLUGIN_ROOT}/lib/cli/bin.js" draw
+archplumb draw
 ```
 
 With no options this writes `docs/architecture` and removes diagrams archplumb generated earlier that no longer apply. `--format svg` needs no other tool. List the files written.

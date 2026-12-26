@@ -10,7 +10,7 @@ Read `${CLAUDE_PLUGIN_ROOT}/shared/ground-rules.md` first.
 
 ## 1. Draw
 ```bash
-node "${CLAUDE_PLUGIN_ROOT}/lib/cli/bin.js" draw --type flow --format svg --out reports/diagrams
+archplumb draw --type flow --format svg --out reports/diagrams
 ```
 There is one diagram per endpoint under `reports/diagrams/flows/`, named after the method and path. Use the argument to pick one. If none is given or several match, list the candidates and ask.
 

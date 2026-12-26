@@ -1,11 +1,11 @@
-// Compiles src/ into plugin/lib as readable ES modules: one file per source file,
+// Compiles src/ into dist/ as readable ES modules: one file per source file,
 // nothing bundled or minified, so reviewers can read exactly what runs.
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, relative } from 'node:path';
 
-const out = 'plugin/lib';
+const out = 'dist';
 rmSync(out, { recursive: true, force: true });
 const tsc = createRequire(import.meta.url).resolve('typescript/bin/tsc');
 execFileSync(process.execPath, [tsc, '-p', 'tsconfig.build.json'], { stdio: 'inherit' });

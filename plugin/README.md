@@ -22,13 +22,11 @@ From its marketplace, in Claude Code:
 /plugin install archplumb --marketplace JawadulHadi/archplumb
 ```
 
-You need Node.js 20 or later. The only runtime dependency is the TypeScript compiler, installed once, pinned, outside your projects:
+The plugin holds instructions only. The analysis runs in the `archplumb` command-line tool, which you install yourself:
 
-```bash
-npm install --prefix ~/.archplumb/deps typescript@5.9.3 --ignore-scripts
-```
-
-To use another folder, set `ARCHPLUMB_HOME` and install into `$ARCHPLUMB_HOME/deps`. If it is missing, the CLI prints the exact command, and Claude asks before running it.
+1. Install Node.js 20 or later.
+2. Install version 1.0.0 of the [`archplumb` package](https://www.npmjs.com/package/archplumb) globally, following [npm's instructions](https://docs.npmjs.com/downloading-and-installing-packages-globally). The TypeScript compiler comes with it.
+3. Check that `archplumb --version` prints `1.0.0`.
 
 ## Try these
 
@@ -57,13 +55,13 @@ Optional `archplumb.config.json` in the repository root:
 
 ## What it runs and touches
 
-It runs `node` on the readable JavaScript in `lib/`. It starts no other processes and makes no network requests. It writes only inside the repository you analyse. See [PRIVACY.md](PRIVACY.md).
+It runs the installed `archplumb` command, and `git` and `tar` when comparing branches. The CLI makes no network requests and writes only inside the repository you analyse. See [PRIVACY.md](PRIVACY.md).
 
 ## Troubleshooting
 
 | Problem | Fix |
 | --- | --- |
-| `TypeScript 5.9.3 is required` | Run the install command the message prints |
+| `archplumb` is not found | Install the CLI as described under Setup |
 | `Nothing is documented yet` | Run `/archplumb:draw` and commit `docs/architecture` |
 | A module or table is missing | Check `sourceRoots`, `sql` and `ignore`; test, fixture and example folders are skipped by default |
 | Entries listed as `unverified` | The code resolves them at run time; confirm them in the source |

@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.json",
-  "compilerOptions": { "noEmit": false, "rootDir": "src", "outDir": "plugin/lib", "newLine": "lf" },
+  "compilerOptions": { "noEmit": false, "rootDir": "src", "outDir": "dist", "newLine": "lf" },
   "exclude": ["src/**/tests/**"]
 }

@@ -13,7 +13,7 @@ Use the argument if given. In a repository with several apps, ask which one and 
 
 ## 2. Draw
 ```bash
-node "${CLAUDE_PLUGIN_ROOT}/lib/cli/bin.js" draw --type arch,deps --format svg --out reports/diagrams
+archplumb draw --type arch,deps --format svg --out reports/diagrams
 ```
 Under `reports/diagrams`, `architecture.svg` is the layered view: entry points, application, foundation, data stores, and external or asynchronous systems. `deps/` holds one dependency diagram per module, and NestJS projects also get `nest-modules.svg`. Each has a `.mmd` next to it that renders on GitHub.
 

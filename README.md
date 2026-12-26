@@ -1,14 +1,14 @@
 # archplumb
 
 Draw your backend's architecture, database schema and request flows from the code, and fail the build
-when the code drifts from what you documented. A Claude Code plugin with a deterministic command-line
-tool inside.
+when the code drifts from what you documented. A deterministic command-line tool with a Claude Code
+plugin that drives it.
 
 ![archplumb](docs/assets/banner.png)
 
 ## The plugin
 
-Everything that gets installed is in [plugin/](plugin/). See [plugin/README.md](plugin/README.md) for
+The plugin is in [plugin/](plugin/) and calls the `archplumb` command. See [plugin/README.md](plugin/README.md) for
 setup, commands, example prompts and troubleshooting, and [plugin/PRIVACY.md](plugin/PRIVACY.md).
 
 ```json
@@ -16,10 +16,10 @@ setup, commands, example prompts and troubleshooting, and [plugin/PRIVACY.md](pl
 /plugin install archplumb@archplumb
 ```
 
-Setup needs Node.js 20 or later and one pinned package, installed once:
+Setup needs Node.js 20 or later and the CLI, installed once:
 
 ```bash
-npm install --prefix ~/.archplumb/deps typescript@5.9.3 --ignore-scripts
+npm install --global archplumb@1.0.0 --ignore-scripts
 ```
 
 ## Gallery
@@ -70,7 +70,7 @@ Rendered from the sample project in `test/fixtures/shop`.
 | 4 | Extraction error |
 
 SVG is drawn by archplumb itself; no other renderer is needed. Library use: import from
-`plugin/lib/index.js` (`loadConfig`, `runPipeline`, `extract`, `draw`, `report`).
+`dist/index.js` (`loadConfig`, `runPipeline`, `extract`, `draw`, `report`).
 
 ## Config
 

@@ -11,7 +11,7 @@ const forbidden = {
 };
 
 export default tseslint.config(
-  { ignores: ['plugin/lib/**', 'coverage/**', 'test/fixtures/**'] },
+  { ignores: ['dist/**', 'coverage/**', 'test/fixtures/**'] },
   ...tseslint.configs.recommended,
   {
     files: ['src/**/*.ts'],

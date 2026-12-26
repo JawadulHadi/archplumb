@@ -1,13 +1,13 @@
 # Ground rules
 
 ## The CLI
-Run it from the project root with Node.js 20 or later:
+The CLI is the `archplumb` package from npm, version 1.0.0, installed separately from this plugin. It needs Node.js 20 or later. Run it from the project root:
 
 ```bash
-node "${CLAUDE_PLUGIN_ROOT}/lib/cli/bin.js" <command> [options]
+archplumb <command> [options]
 ```
 
-It needs the TypeScript compiler once. If it says TypeScript is required, show the user the `npm install` command it printed, explain that it installs one pinned package outside the project, and run it only after they agree. If they decline, work from the source by reading it, and say that the result was not produced by the CLI.
+If the command is not found, do not install it yourself. Point the user to the setup section of the plugin's README. If they do not want to install it, work from the source by reading it, and say that the result was not produced by the CLI.
 
 ## Safety
 - Do not run project code, run migrations, connect to a database or install anything else.

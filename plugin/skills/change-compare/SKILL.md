@@ -23,7 +23,7 @@ Never check out, stash, reset, merge or fetch. If the ref is missing locally, te
 
 ## 3. Compare
 ```bash
-node "${CLAUDE_PLUGIN_ROOT}/lib/cli/bin.js" compare --base "<tmp>/base"
+archplumb compare --base "<tmp>/base"
 ```
 It lists the changes and, when there are any, writes `reports/changes.svg`. Remove the temporary directory you created.
 

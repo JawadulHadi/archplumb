@@ -1,3 +1,2 @@
 * text=auto eol=lf
 *.png binary
-plugin/lib/** linguist-generated=true

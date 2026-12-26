@@ -10,13 +10,13 @@ Read `${CLAUDE_PLUGIN_ROOT}/shared/ground-rules.md` first.
 
 ## 1. Draw
 ```bash
-node "${CLAUDE_PLUGIN_ROOT}/lib/cli/bin.js" draw --type er --format svg --out reports/diagrams
+archplumb draw --type er --format svg --out reports/diagrams
 ```
 Under `reports/diagrams` there is one diagram per source that exists: `er-typeorm`, `er-prisma`, `er-mongoose` and `er-sql`, each as `.svg` and `.mmd`. SQL covers PostgreSQL, MySQL, SQLite, Oracle and SQL Server, replaying `CREATE`, `ALTER`, `RENAME` and `DROP` in file order. Set the `sql` globs in `archplumb.config.json` if schema files are elsewhere or are picked up from the wrong folder.
 
 ## 2. Validate
 ```bash
-node "${CLAUDE_PLUGIN_ROOT}/lib/cli/bin.js" extract
+archplumb extract
 ```
 In `reports/model.json`:
 - compare the table count with the source files, and explain every difference;

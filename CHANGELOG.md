@@ -5,7 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [1.0.0] - 2026-12-26
 
-First release of archplumb.
+First release of archplumb. The CLI ships as the `archplumb` npm package; the Claude Code plugin holds
+instructions only.
 
 ### Added
 - CLI and library: `extract`, `drift`, `draw`, `map`, `compare`, `report`, `all`.
