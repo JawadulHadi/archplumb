@@ -1,6 +1,6 @@
 {
   "name": "archplumb",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Deterministic extract, drift, draw and report pipeline for backend architecture.",
   "license": "MIT",
   "author": "Jawad Ul Hadi",

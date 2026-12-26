@@ -22,7 +22,7 @@ import { annotations, headCommit, updateDocs, writeBaseline } from '../integrati
 import { report, REPORT_FORMATS } from '../reporters/index.js';
 import { runPipeline, type PipelineResult } from './pipeline.js';
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.0.1';
 
 export const HELP = `archplumb ${VERSION}
 

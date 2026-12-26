@@ -19,7 +19,7 @@ setup, commands, example prompts and troubleshooting, and [plugin/PRIVACY.md](pl
 Setup needs Node.js 20 or later and the CLI, installed once:
 
 ```bash
-npm install --global archplumb@1.0.0 --ignore-scripts
+npm install --global archplumb@1.0.1 --ignore-scripts
 ```
 
 ## Gallery

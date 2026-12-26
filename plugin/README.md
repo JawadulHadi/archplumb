@@ -25,8 +25,8 @@ From its marketplace, in Claude Code:
 The plugin holds instructions only. The analysis runs in the `archplumb` command-line tool, which you install yourself:
 
 1. Install Node.js 20 or later.
-2. Install version 1.0.0 of the [`archplumb` package](https://www.npmjs.com/package/archplumb) globally, following [npm's instructions](https://docs.npmjs.com/downloading-and-installing-packages-globally). The TypeScript compiler comes with it.
-3. Check that `archplumb --version` prints `1.0.0`.
+2. Install version 1.0.1 of the [`archplumb` package](https://www.npmjs.com/package/archplumb) globally, following [npm's instructions](https://docs.npmjs.com/downloading-and-installing-packages-globally). The TypeScript compiler comes with it.
+3. Check that `archplumb --version` prints `1.0.1`.
 
 ## Try these
 

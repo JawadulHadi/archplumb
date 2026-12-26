@@ -1,7 +1,7 @@
 # Ground rules
 
 ## The CLI
-The CLI is the `archplumb` package from npm, version 1.0.0, installed separately from this plugin. It needs Node.js 20 or later. Run it from the project root:
+The CLI is the `archplumb` package from npm, version 1.0.1, installed separately from this plugin. It needs Node.js 20 or later. Run it from the project root:
 
 ```bash
 archplumb <command> [options]
