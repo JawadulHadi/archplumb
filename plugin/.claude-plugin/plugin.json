@@ -9,9 +9,6 @@
   "license": "MIT",
   "icon": "./.claude-plugin/icon.png",
   "repository": "https://github.com/JawadulHadi/archplumb",
-  "documentationUrl": "https://github.com/JawadulHadi/archplumb/blob/main/plugin/README.md",
-  "privacyPolicyUrl": "https://github.com/JawadulHadi/archplumb/blob/main/plugin/PRIVACY.md",
-  "supportUrl": "https://github.com/JawadulHadi/archplumb/issues",
   "homepage": "https://github.com/JawadulHadi/archplumb#readme",
   "keywords": ["diagrams", "architecture", "drift", "nestjs", "express", "typeorm", "prisma", "mongoose", "sql", "er"]
 }
