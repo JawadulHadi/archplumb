@@ -1,6 +1,6 @@
 {
   "name": "archplumb",
-  "displayName": "archplumb",
+  "displayName": "Archplumb",
   "version": "1.0.2",
   "description": "Have Claude draw architecture, database, dependency and request-flow diagrams from your backend code, and check whether your documentation still matches.",
   "author": {
