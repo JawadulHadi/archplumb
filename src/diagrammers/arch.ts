@@ -22,8 +22,11 @@ export function dependencyGraphs(model: ArchModel, backend: Backend): Diagram[] 
     .filter((m) => m.files.length > 1)
     .map((m) => {
       const own = new Set(m.files);
+      // A root module has no folder of its own to strip, so its files go by name.
       const short = (path: string): string =>
-        path.slice(path.lastIndexOf(`${m.id}/`) + (m.id === '(root)' ? 0 : m.id.length + 1));
+        path.slice(
+          m.id.endsWith('(root)') ? path.lastIndexOf('/') + 1 : path.lastIndexOf(`${m.id}/`) + m.id.length + 1,
+        );
       const spec: Graph = {
         nodes: m.files.map((f) => ({ id: f, label: short(f) })),
         edges: m.files.flatMap((f) =>

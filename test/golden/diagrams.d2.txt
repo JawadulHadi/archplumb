@@ -49,8 +49,8 @@ src_orders_orders_service_ts_f5174d -> src_orders_order_entity_ts_90c2d6
 === deps/root_44c4ce.d2
 # archplumb model=98a420894ad3 - do not edit
 direction: right
-src_app_module_ts_089f4f: "s"
-src_main_ts_4fab5b: "s"
+src_app_module_ts_089f4f: "app.module.ts"
+src_main_ts_4fab5b: "main.ts"
 src_main_ts_4fab5b -> src_app_module_ts_089f4f
 
 === deps/shared.d2

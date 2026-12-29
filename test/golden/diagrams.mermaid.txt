@@ -66,8 +66,8 @@ flowchart LR
 === deps/root_44c4ce.mmd
 %% archplumb model=98a420894ad3 - do not edit
 flowchart LR
-  src_app_module_ts_089f4f["s"]
-  src_main_ts_4fab5b["s"]
+  src_app_module_ts_089f4f["app.module.ts"]
+  src_main_ts_4fab5b["main.ts"]
   src_main_ts_4fab5b --> src_app_module_ts_089f4f
 
 === deps/shared.mmd

@@ -52,6 +52,20 @@ describe('architecture view', () => {
   });
 });
 
+describe('dependency view', () => {
+  it('labels the files of a root module by name, with one source root or several', () => {
+    const roots = emptyModel();
+    roots.modules = [
+      { id: '(root)', files: ['src/app.module.ts', 'src/main.ts'] },
+      { id: 'apps/a/(root)', files: ['apps/a/server.ts', 'apps/a/worker.ts'] },
+    ];
+    const content = draw(roots, { types: ['deps'] })
+      .map((d) => d.content)
+      .join('\n');
+    for (const name of ['app.module.ts', 'main.ts', 'server.ts', 'worker.ts']) expect(content).toContain(`["${name}"]`);
+  });
+});
+
 describe('limits and safety', () => {
   it('escapes hostile and reserved names', () => {
     const hostile = emptyModel();

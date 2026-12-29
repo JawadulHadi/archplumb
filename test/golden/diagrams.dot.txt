@@ -70,8 +70,8 @@ digraph archplumb {
 digraph archplumb {
   rankdir=LR;
   node [shape=box];
-  "src_app_module_ts_089f4f" [label="s"];
-  "src_main_ts_4fab5b" [label="s"];
+  "src_app_module_ts_089f4f" [label="app.module.ts"];
+  "src_main_ts_4fab5b" [label="main.ts"];
   "src_main_ts_4fab5b" -> "src_app_module_ts_089f4f";
 }
 
