@@ -8,26 +8,16 @@ argument-hint: "[folder or table names]"
 
 Read `${CLAUDE_PLUGIN_ROOT}/shared/ground-rules.md` first.
 
-## 1. Draw
-```bash
-archplumb draw --type er --format svg --out reports/diagrams
-```
-Under `reports/diagrams` there is one diagram per source that exists: `er-typeorm`, `er-prisma`, `er-mongoose` and `er-sql`, each as `.svg` and `.mmd`. SQL covers PostgreSQL, MySQL, SQLite, Oracle and SQL Server, replaying `CREATE`, `ALTER`, `RENAME` and `DROP` in file order. Set the `sql` globs in `archplumb.config.json` if schema files are elsewhere or are picked up from the wrong folder.
+## 1. Find the schema
+Search for TypeORM entities, `schema.prisma`, Mongoose schemas and SQL files. For SQL, apply `CREATE`, `ALTER`, `RENAME` and `DROP` statements in migration order, and say if the order cannot be determined.
 
-## 2. Validate
-```bash
-archplumb extract
-```
-In `reports/model.json`:
-- compare the table count with the source files, and explain every difference;
-- read each `unverified` entry in the source;
-- spot-check primary keys, foreign keys and `onDelete` rules on the busiest tables;
-- when entities and SQL or migrations describe the same tables, list each mismatch in column, type, nullability or relation.
+## 2. Draw
+Write `docs/architecture/database.md` with one Mermaid `erDiagram` per source, showing columns, primary and foreign keys and relationships. A Mongoose `ref` is a reference, not an enforced foreign key.
 
-Say if migration order cannot be determined. A Mongoose `ref` is a reference, not an enforced foreign key.
+## 3. Validate
+- Compare the table count in each diagram with the source files, and explain every difference.
+- Spot-check primary keys, foreign keys and `onDelete` rules on the busiest tables.
+- When entities and SQL or migrations describe the same tables, list each mismatch in column, type, nullability or relation.
 
-## 3. Focused views
-If the user asked about particular tables, keep the full diagram and add a Mermaid `erDiagram` in the reply limited to those tables and their direct neighbours.
-
-## Not covered
-Other ORMs and migration tools that express the schema in code (for example Sequelize, Drizzle, Knex or Python ORMs) are not extracted. Say so instead of guessing.
+## 4. Focused views
+If the user asked about particular tables, keep the full diagram and add one in the reply limited to those tables and their direct neighbours.

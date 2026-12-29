@@ -6,7 +6,7 @@
     {
       "name": "archplumb",
       "source": "./plugin",
-      "description": "Architecture diagrams, ER diagrams, request flows and a documentation drift gate, from your code."
+      "description": "Architecture diagrams, ER diagrams, request flows and a documentation drift check, from your code."
     }
   ]
 }

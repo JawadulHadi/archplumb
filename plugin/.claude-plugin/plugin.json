@@ -1,7 +1,7 @@
 {
   "name": "archplumb",
-  "version": "1.0.1",
-  "description": "Draw architecture, database, dependency and request-flow diagrams from your TypeScript and SQL backend code, and catch drift from what you documented. Static analysis with its own SVG renderer.",
+  "version": "1.0.2",
+  "description": "Have Claude draw architecture, database, dependency and request-flow diagrams from your backend code, and check whether your documentation still matches.",
   "author": {
     "name": "Jawad Ul Hadi",
     "url": "https://github.com/JawadulHadi"

@@ -1,25 +1,27 @@
 # archplumb
 
 Draw your backend's architecture, database schema and request flows from the code, and fail the build
-when the code drifts from what you documented. A deterministic command-line tool with a Claude Code
-plugin that drives it.
+when the code drifts from what you documented. A deterministic command-line tool, plus a Claude Code
+plugin that draws diagrams by reading your code.
 
 ![archplumb](docs/assets/banner.png)
 
 ## The plugin
 
-The plugin is in [plugin/](plugin/) and calls the `archplumb` command. See [plugin/README.md](plugin/README.md) for
-setup, commands, example prompts and troubleshooting, and [plugin/PRIVACY.md](plugin/PRIVACY.md).
+The plugin is in [plugin/](plugin/). It holds instructions only and does not use the command-line tool.
+See [plugin/README.md](plugin/README.md) and [plugin/PRIVACY.md](plugin/PRIVACY.md).
 
 ```json
 /plugin marketplace add JawadulHadi/archplumb
 /plugin install archplumb@archplumb
 ```
 
-Setup needs Node.js 20 or later and the CLI, installed once:
+## Install the CLI
+
+The command-line tool needs Node.js 20 or later:
 
 ```bash
-npm install --global archplumb@1.0.1 --ignore-scripts
+npm install --global archplumb@1.0.2 --ignore-scripts
 ```
 
 ## Gallery

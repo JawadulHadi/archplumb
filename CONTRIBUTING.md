@@ -18,6 +18,7 @@ npm run check   # typecheck, lint, coverage, build, drift gate
 3. Cross-module imports go through the module's `index.ts`.
 4. The plugin ships in `plugin/` and holds only Markdown, JSON and images, which the plugin directory
    requires. The CLI is compiled into `dist/` (not committed) and ships as the `archplumb` npm package.
+   The plugin does not call it, so users have nothing to install.
 5. If the architecture changes, run `npm run build && npm run map` and commit the result.
 6. A change to output must update the golden files (`npx vitest run -u`); review that diff.
 7. Update `CHANGELOG.md`.

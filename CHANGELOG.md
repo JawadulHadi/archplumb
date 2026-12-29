@@ -3,7 +3,13 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [1.0.2] - 2026-12-29
+
+### Changed
+- The Claude Code plugin no longer uses the CLI. Its skills read the code directly, so nothing needs installing.
+
+### Removed
+- The plugin's slash commands, which ran the CLI. A `drift-check` skill covers the drift check.
 
 ### Fixed
 - Dependency diagrams for a root module labelled each file with a single letter instead of its name.
